@@ -1,0 +1,15 @@
+{
+ "queue_lines_with_WO": 47,
+ "untimed_mentions": 2,
+ "wo_states": {
+  "GIT_ONLY": 86,
+  "BOTH": 20,
+  "QUEUE_ONLY": 2
+ },
+ "writers": {
+  "Claude": 47
+ }
+}
+QUEUE_ONLY: ['WO-CORR', 'WO-I23']
+GIT_ONLY (first 40): ['WO-A1', 'WO-A1b', 'WO-G5', 'WO-G6', 'WO-GB1', 'WO-GB2', 'WO-GR10', 'WO-GR11', 'WO-GR12', 'WO-GR13', 'WO-GR4', 'WO-GR5', 'WO-GR6', 'WO-GR7', 'WO-GR8', 'WO-H1-H1', 'WO-H1-H2', 'WO-H1-H3', 'WO-H1-H4', 'WO-H1-H5', 'WO-H1-H6', 'WO-I0', 'WO-I0-LID', 'WO-I1', 'WO-I10', 'WO-I11', 'WO-I12', 'WO-I13', 'WO-I14', 'WO-I15', 'WO-I16', 'WO-I17', 'WO-I18', 'WO-I19', 'WO-I2', 'WO-I20', 'WO-I21', 'WO-I22', 'WO-I3', 'WO-I8']
+first-file minus first-timed-mention, hours: n=20 min=-1.41 (WO-X24) median=-0.26 max=0.28 (WO-X17); negative = file before the log line: 18
