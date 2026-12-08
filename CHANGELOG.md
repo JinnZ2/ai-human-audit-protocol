@@ -2715,3 +2715,8 @@ Added integration demo: `(cd physics && python reference_frame_bridge.py) > /dev
 ## 2026-12-08 - experiments/coordination-literature: four studies on agent coordination (study-aperture)
 - change_type: addition. Trigger: owner, voice ("search for some studies using the study aperture ... agent communication and coordination").
 - Four study-aperture records + generated reports + build.sh (pinned study-aperture ef06bd8). All VALID --strict, all INCOMPLETE. Read through a fetch tool's model-written summary; stated in every source record.
+
+## 2026-12-08 - protocols/agent_information_needs_v0.1.md (new, PROPOSED)
+- change_type: addition. Trigger: owner, voice 16:49 CST ("the list of agent needs ... how they wanted information ... to be given to them").
+- Collects each family's stated intake needs (WO-NEXT B2/B3, WO-X25, TOOL_NEEDS TN6/TN25, WO-COOP T1, WO-DSID), sources pinned at JinnZ2 d298c77, and the owner's needs back (S7, S8, touch/glance). Adds the owner's reading that a glance is a recalibration event, not a fault; rewording S7 to match waits for her yes (G9).
+- Same-family collection; a different-family review (G11) is owed before any line becomes a rule.
