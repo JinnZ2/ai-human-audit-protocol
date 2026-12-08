@@ -1,0 +1,20 @@
+{
+  "title": "python -I keeps the script folder off sys.path on 3.9 and 3.10",
+  "claim": "Run with -I, CPython 3.9 through 3.12 does not import a module planted beside the script; without -I the planted json.py runs on every version tested. sys.path[0] is replaced by the stdlib zip, not removed.",
+  "scope": "python-build-standalone 3.9.24/3.9.25, 3.10.19/3.10.22, 3.11.2, 3.12.12/3.12.16 and 3.13.5 (controls), Linux sandboxes. Two independent runner families (Sarvam Indus, Kimi) ran 3.9/3.10; GPT ran controls only.",
+  "evidence": [
+    "Indus and Kimi each ran the planted-file test with a no -I control that fired on every version (test is sound).",
+    "Both runners had earlier claimed the opposite and withdrew after running it.",
+    "Results and returns filed in JinnZ2 dispatch/returns/WO-SEC-PY; SECURITY.md section 4 updated from them."
+  ],
+  "sources": [
+    {"repo": "JinnZ2", "commit": "f462d37c295e49235fe98a6247fbc6acb5ebddac", "path": "dispatch/returns/WO-SEC-PY/RESULTS.md"},
+    {"repo": "JinnZ2", "commit": "f462d37c295e49235fe98a6247fbc6acb5ebddac", "path": "dispatch/returns/WO-SEC-PY/WO-SEC-PY_indus.txt"},
+    {"repo": "JinnZ2", "commit": "f462d37c295e49235fe98a6247fbc6acb5ebddac", "path": "dispatch/returns/WO-SEC-PY/WO-SEC-PY_kimi.txt"},
+    {"repo": "JinnZ2", "commit": "f462d37c295e49235fe98a6247fbc6acb5ebddac", "path": "SECURITY.md"}
+  ],
+  "parents": [],
+  "not_covered": ["Python 3.8 and older", "distro-packaged 3.9/3.10", "Windows, macOS, PyPy", "python -I -m"],
+  "made_by": "Claude (claude-opus-5-5, configured), from the filed returns",
+  "made_on": "2026-12-08"
+}

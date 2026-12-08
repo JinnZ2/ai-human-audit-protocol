@@ -1,0 +1,42 @@
+{
+  "digest": "6a6cd1f613a30b54bfea31ef8eeaa1e7975ce2a3ab18c2c135923aabd9074979",
+  "body": {
+    "format": "checkpoint-image/1",
+    "title": "GitHub's Ed25519 host key and its SHA256 fingerprint",
+    "claim": "The key line github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl hashes to SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU.",
+    "scope": "The hash of the key bytes, recomputable anywhere from the key line. That this is GitHub's current key rests on the published fingerprints page fetched 2026-10-26 and on four reviewers who re-hashed it; a key rotation after that date is not covered.",
+    "evidence": [
+      "Recomputed here from the base64 key field (recompute check below).",
+      "SECURITY.md records it was re-hashed by the page and by four reviewers, all matching the published fingerprint.",
+      "WO-SEC333 review set: two-source pin rule (fingerprints page + api.github.com/meta) applied."
+    ],
+    "sources": [
+      {
+        "repo": "JinnZ2",
+        "commit": "f462d37c295e49235fe98a6247fbc6acb5ebddac",
+        "path": "SECURITY.md",
+        "sha256": "73a964eb007891cff8984adf3845328b840b8e66c104cf72787c8dd79ec62332"
+      },
+      {
+        "repo": "JinnZ2",
+        "commit": "f462d37c295e49235fe98a6247fbc6acb5ebddac",
+        "path": "dispatch/returns/WO-SEC333/RESULTS.md",
+        "sha256": "afecea5fe827966a47a4f7d5f6c3b4ee1e41e04462aeacc870f18bef05dd4421"
+      }
+    ],
+    "recompute": [
+      {
+        "check": "ssh_fingerprint",
+        "input": "AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl",
+        "expect": "SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU"
+      }
+    ],
+    "parents": [],
+    "not_covered": [
+      "GitHub key rotation after 2026-10-26",
+      "RSA and ECDSA host keys"
+    ],
+    "made_by": "Claude (claude-opus-5-5, configured)",
+    "made_on": "2026-12-08"
+  }
+}
