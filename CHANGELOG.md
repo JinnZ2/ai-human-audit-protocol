@@ -2707,3 +2707,7 @@ Added integration demo: `(cd physics && python reference_frame_bridge.py) > /dev
 - mcp_server.py: stdio MCP server exposing images as read-only resources.
 - Seeded two images (WO-SEC-PY python -I; GitHub Ed25519 fingerprint). Thompson Hill refused (two open items).
 - tests/test_checkpoint_images.py (10); CI runs `images.py list`.
+
+## 2026-12-08 - experiments/checkpoint-images: Thompson Hill image (correction)
+- change_type: correction + addition. Trigger: owner, voice 13:07 ("there is no exit 37 with Thompson Hill ... two separate events").
+- The candidate's refusal rested on stale OPEN lines already settled in Simulators grade-stop.json (800498b). JinnZ2 case file synced (#343); image 78924c4ea378fea4 made; candidate file removed (git history keeps it).

@@ -1,0 +1,44 @@
+{
+  "digest": "78924c4ea378fea44a7aaac64335d33eb5c7a2b646e8b8b76733fb43c912260b",
+  "body": {
+    "format": "checkpoint-image/1",
+    "title": "Thompson Hill: engine out on the descent into Duluth, stop assembled from terms none of which stops the rig alone",
+    "claim": "On the I-35 descent into Duluth (Thompson Hill, about 8-9%), loaded, the engine shut off: no engine braking, no power-steering assist, air not recharging. The stop was assembled from gravel friction, an uphill exit grade, remaining service air spent once, and unassisted steering. Rejected in the event: Highway 2 exit, 21st Street exit, full brake application on the roadway. An AI's instruction to stop was the wrong instruction for that grade.",
+    "scope": "Single operating record, recorded after the fact, structure only (no quantities taken). The 37th and 27th Street exits were named while retrieving the memory, not weighed in the event. I-94 exit 37 at Rothsay is a separate event and not part of this one.",
+    "evidence": [
+      "Simulators constraint-assembly/cases/grade-stop.json at 800498b: rejections, route_context, corrections[0..2] with the owner's 2026-12-08 07:45-07:51 voice answers.",
+      "JinnZ2 tools/fieldtools/examples/thompson_hill_case.json synced at f514de4 (PR #343), prior values kept in corrections[].",
+      "JinnZ2 projects/core/two_maps/registry.json: THOMPSON-HILL = I-35 near milepost 250; I94-ROTHSAY-37-38 a separate record."
+    ],
+    "sources": [
+      {
+        "repo": "Simulators",
+        "commit": "800498b55f0d2cca133b5dca4e1d640d1ac6da36",
+        "path": "constraint-assembly/cases/grade-stop.json",
+        "sha256": "368e32087e1b09e45b583affd866d6832967bd892aeb65ac8621a7ed1209989d"
+      },
+      {
+        "repo": "JinnZ2",
+        "commit": "f514de49e47fd6ce4dcf63178182476ddba658da",
+        "path": "tools/fieldtools/examples/thompson_hill_case.json",
+        "sha256": "24c1e89c3d06a9ac17f049516562cf2b1ba3fbb1584d57fe71e97af769b69f0e"
+      },
+      {
+        "repo": "JinnZ2",
+        "commit": "f514de49e47fd6ce4dcf63178182476ddba658da",
+        "path": "projects/core/two_maps/registry.json",
+        "sha256": "d1c5da3a1fc4cc441298bf58541ea33e8fd32c7bfdc3c56f8f9d845cef76f16f"
+      }
+    ],
+    "recompute": [],
+    "parents": [],
+    "not_covered": [
+      "date: CANDIDATE, August 2025 (owner) or August 2026 (record landed 2026-08-18); no incident log found by Kimi or Indus",
+      "wind, precipitation, duration, consequences to body and machine: UNKNOWN",
+      "cause of the engine shutdown: unknown, quarantined in the event",
+      "grade and friction numbers: none taken"
+    ],
+    "made_by": "Claude (claude-opus-5-5, configured), from the settled records",
+    "made_on": "2026-12-08"
+  }
+}
