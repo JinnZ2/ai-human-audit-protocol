@@ -2700,3 +2700,10 @@ Added integration demo: `(cd physics && python reference_frame_bridge.py) > /dev
 ## 2026-12-08 - experiments/agent-correspondence steps 1b, 1c
 - change_type: addition · consent: owner, voice 2026-12-08 ("Yes, please"; "look in our past conversations")
 - queue_vs_git.py + result; extract.py --any + three more repos' event snapshots; HISTORY_FAILURES.md.
+
+## 2026-12-08 - experiments/checkpoint-images (new, experiment in progress)
+- change_type: addition. Consent: owner, voice 12:55 CST ("if we can set it up inside the repo where it acts and behaves in a similar manner, then there it is").
+- images.py: frozen, hash-addressed result records with sources pinned to full commits, recompute checks and parent digests; make / verify / trace / conflict. Open items refuse an image.
+- mcp_server.py: stdio MCP server exposing images as read-only resources.
+- Seeded two images (WO-SEC-PY python -I; GitHub Ed25519 fingerprint). Thompson Hill refused (two open items).
+- tests/test_checkpoint_images.py (10); CI runs `images.py list`.

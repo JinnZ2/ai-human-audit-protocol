@@ -1,0 +1,16 @@
+{
+  "title": "Thompson Hill case: place identification",
+  "claim": "Thompson Hill is I-35 milepost 250 (MnDOT rest area).",
+  "scope": "Place named in the owner's record; WO-X29 (Kimi, Indus) and WO-X30 returns.",
+  "evidence": ["WO-X30 RESULTS item C: Thompson Hill = I-35 milepost 250; no grade with exit 37 + Highway 2 + 21st Street."],
+  "sources": [
+    {"repo": "JinnZ2", "commit": "f462d37c295e49235fe98a6247fbc6acb5ebddac", "path": "dispatch/returns/WO-X30/RESULTS.md"},
+    {"repo": "JinnZ2", "commit": "f462d37c295e49235fe98a6247fbc6acb5ebddac", "path": "dispatch/returns/WO-X29/RESULTS.md"}
+  ],
+  "open_items": [
+    "exit 37 OPEN (WO-X30 C): the record's exit 37 is not an I-35 Duluth exit",
+    "place identification OPEN (WO-X29 B, Indus)"
+  ],
+  "made_by": "Claude (claude-opus-5-5, configured)",
+  "made_on": "2026-12-08"
+}

@@ -67,6 +67,7 @@ jobs:
           (cd physics && python reference_frame_drift.py) > /dev/null
           (cd physics && python reference_frame_bridge.py) > /dev/null
           python physics/relational_frame.py > /dev/null
+          python experiments/checkpoint-images/images.py list > /dev/null
 
   json-lint:
     runs-on: ubuntu-latest
