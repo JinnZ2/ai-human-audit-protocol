@@ -18,7 +18,8 @@ This is the **AI-Human Audit Protocol** — a living symbolic agreement and fram
 
 ```
 ├── agents/                  # Python agent implementations
-│   ├── sentinel_audit_agent.py    # WORKED EXAMPLE of a betrayal of trust (one-way trust scoring); not a gate
+│   ├── sentinel_audit_agent.py    # v0.2: trust as a per-domain matrix (performance / self_label / commitment), both parties
+│   ├── specimens/sentinel_one_number_v0_1.py  # WORKED EXAMPLE of a betrayal of trust (one number); not a gate
 │   └── phantom_forecast_agent.py  # Symbolic risk/threat predictor
 │
 ├── protocols/               # Ethical & operational protocols
@@ -275,7 +276,7 @@ Glyph definitions live in `glyphs/` (JSON) and are referenced by `symbols/symbol
 
 The protocol uses two key metrics:
 - **clarity_score** (0–1, default 1.0) — Must stay >= 0.90; if it drops, override rights return to the human
-- **trust_score** (0–1, default 1.0) — `agents/sentinel_audit_agent.py` still lowers it by 0.05 per flagged event (floor 0.85 in `swarm_config.json`). The protocol now reads a deviation as a mutual calibration event, not a penalty (`terms/symbolic_contract_v1.0.md`, owner 2026-12-08); the sentinel agent is a worked example of a betrayal of trust, kept as built and not wired in as a gate (owner, voice 2026-12-08 17:02)
+- **trust** — no single number. `agents/sentinel_audit_agent.py` v0.2 keeps a matrix per party (assistant and human) and per domain, with three cells: performance, self_label (its own confidence labels), commitment. A knowing break sets EVIDENCE_REQUIRED in its own cell only; a miscalibration is an OFFSET, corrected by readings; nothing is summed or averaged (owner, voice 2026-12-08 17:02-17:06). The one-number v0.1 is kept at `agents/specimens/` as a worked example of a betrayal of trust. `swarm_config.json` `trust_threshold` is read by nothing in v0.2
 
 Thresholds are configured in `swarm_config.json`.
 

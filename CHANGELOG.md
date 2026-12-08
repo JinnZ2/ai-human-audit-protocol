@@ -2758,3 +2758,13 @@ Not changed, named OPEN so it is not lost: `agents/sentinel_audit_agent.py` stil
 **Defect:** the previous entry (mutual calibration) named `agents/sentinel_audit_agent.py` OPEN for rework into a two-sided log, reading it as the operating mechanism. It was built as a specimen. SECURITY.md and README_AUDIT.md also described it as the live step, and nothing in the repo recorded its example status.
 **Change:** header comment in the agent, CLAUDE.md (tree and Trust & Clarity lines), SECURITY.md response steps 2-3, README_AUDIT.md entry. Code behavior and tests unchanged: the specimen behaves as built. Closes the OPEN item in the previous entry once merged.
 **Also recorded (owner, voice 17:02):** trust is a per-domain matrix, not one number. An agent can be distrusted on Pashto rendering and on labelling its own confidence there, and trusted in other domains; the specimen's single `trust_score` collapses that.
+
+## [2026-12-08] ✍️📜 → ⏳🧾 — Sentinel v0.2: trust as a per-domain matrix
+
+**Source:** swarmuser, voice 2026-12-08 17:02-17:06 CST: "one betrayal does not collapse the whole matrix ... In other all the other areas he is trustworthy ... in this area I cannot trust him. I have to go off of the readings and off of the evidence"; "can we correct the sentinel so that doesn't label just once?"
+**Change type:** modification (supersedes "code behavior unchanged" in the entry above). `agents/sentinel_audit_agent.py` v0.1 moved to `agents/specimens/sentinel_one_number_v0_1.py` with its tests (`tests/test_sentinel_one_number_specimen.py`), kept as built. New v0.2 at the old path:
+- matrix per party (assistant, human) and per domain; cells performance, self_label, commitment; default UNREAD
+- knowing break -> EVIDENCE_REQUIRED in that cell only; miscalibration -> OFFSET with its correction; unsettled -> KNOWING_UNSETTLED, settled later by a reading
+- both readings (said / did) kept per deviation; no trust_score, nothing summed or averaged (tested by AST); clarity_score and the override return kept as the human's protection
+- 17 new tests; a mutation that lets one knowing break set every cell turns 2 red. Full suite 1829 passed.
+Open: `swarm_config.json` `trust_threshold` (0.85) is read by nothing in v0.2; left in place, not removed.
