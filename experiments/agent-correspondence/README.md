@@ -42,3 +42,14 @@ here several vendors with no shared runtime, and the repo itself is the medium.
 ## Next
 WO-CORR returns -> open the seal -> compare designs (DISAGREEMENT_TRIAGE T1-T5) -> replay the five days
 of traffic through each design and count what each would have caught -> keep testing on new traffic.
+
+## 2026-12-08 13:05 additions (steps 1b, 1c)
+- `queue_vs_git.py` + `QUEUE_VS_GIT_JinnZ2_2a0f1eba03e6.txt` [R]: QUEUE.md (the human-readable log) against git.
+  108 WO ids: 20 in both, 86 only in git (never logged), 2 only in QUEUE (filed after the snapshot).
+  Where both exist, the file came BEFORE the log line in 18 of 20 (median -0.26 h): the log trails the work.
+  All 74 dated QUEUE lines and all 69 QUEUE commits are Claude's; the file names Muse as keeper.
+- `extract.py --any`: generic mode for repos without dispatch/ (any added path with a WO id or WORK_ORDER,
+  all branches). Snapshots: Simulators (168 events, 104 WORK_ORDER files, Aug 23 - Dec 4: one-builder shape),
+  Living-Intelligence-Database (22), Mathematic-economics (11). No return files found in those three by path.
+- `HISTORY_FAILURES.md`: 13 failure classes already on record from past conversations, plus two earlier
+  coordination builds (method-layer instrument-dispatch PR #50; the May polyglot dispatcher).

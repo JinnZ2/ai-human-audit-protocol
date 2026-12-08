@@ -2696,3 +2696,7 @@ Added integration demo: `(cd physics && python reference_frame_bridge.py) > /dev
   the AI human protocols ... as like part of the experiments that are in progress")
 - extract.py + snapshot of JinnZ2 dispatch traffic as events + first measures; README states question, data, limits.
 - Claude's protocol design is sealed (JinnZ2 dispatch/seals/2026-12-08_WO-CORR.json); families design from the same data.
+
+## 2026-12-08 - experiments/agent-correspondence steps 1b, 1c
+- change_type: addition · consent: owner, voice 2026-12-08 ("Yes, please"; "look in our past conversations")
+- queue_vs_git.py + result; extract.py --any + three more repos' event snapshots; HISTORY_FAILURES.md.

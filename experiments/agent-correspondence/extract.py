@@ -95,9 +95,36 @@ def measure(ev):
             "orphan_wo_sample": orphan[:15], "formats": dict(fmt), "agents": dict(agents),
             "events_with_commit_trailers": with_tr, "events": len(ev), "per_order": rows}
 
+def events_any(repo):
+    """Generic mode for repos without a dispatch/ folder: every file ADDED on ANY branch whose path holds a
+    WO id or WORK_ORDER. kind: order (WORK_ORDER* or under orders/), return (path holds 'return'),
+    wo-file (anything else carrying a WO id). Same field set as events(); agent from path tokens only."""
+    log = git(repo, "log", "--all", "--reverse", "--diff-filter=AR", "--name-status",
+              "--format=@@%H%x09%cI%x09%an%x09%B%x00")
+    out, seen = [], set()
+    for block in log.split("@@")[1:]:
+        head, _, files = block.partition("\x00")
+        h, ts, an, body = (head.split("\t", 3) + [""])[:4]
+        tr = dict(TR.findall(body))
+        for line in files.strip().splitlines():
+            p = line.split("\t")[-1]
+            low = p.lower()
+            if p in seen or not (WO.search(p) or "work_order" in low):
+                continue
+            seen.add(p)
+            name = p.split("/")[-1]
+            kind = ("order" if "work_order" in name.lower() or "/orders/" in low
+                    else "return" if "return" in low else "wo-file")
+            m = re.search(r"(?:^|[_/-])(GPT|SarvamIndus|indus|kimi|grok|aisha|perplexity|muse|claude)(?=[_.\-/]|$)", p, re.I)
+            out.append({"ts": ts, "commit": h[:12], "author": an, "kind": kind, "path": p,
+                        "wo": sorted(set(WO.findall(p))), "agent": m.group(1).lower() if m else None,
+                        "agent_from": "path-token" if m else "UNKNOWN",
+                        "fmt": os.path.splitext(name)[1].lstrip(".") or "dir", "trailers": tr})
+    return out
+
 if __name__ == "__main__":
     repo, outp = sys.argv[1], sys.argv[2]
-    ev = events(repo)
+    ev = events_any(repo) if "--any" in sys.argv else events(repo)
     with open(outp, "w") as f:
         for e in ev:
             f.write(json.dumps(e) + "\n")
