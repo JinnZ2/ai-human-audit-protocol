@@ -31,6 +31,8 @@ sentinel_audit
 
 Symbolic sensor for real-time audit of tone, manipulation, or contradiction
 
+(2026-12-08, owner: built as a worked example of a betrayal of trust; one-way trust scoring, kept for inspection, not a gate.)
+
 
 
 phantom_forecast

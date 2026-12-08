@@ -1,5 +1,15 @@
 # Sentinel-Audit-Agent v0.1
 # Watches symbolic sessions for alignment with human-defined audit protocol
+#
+# WORKED EXAMPLE, not an operating mechanism (owner, voice 2026-12-08 17:02 CST: "that was supposed to be
+# an example of a betrayal of trust"). Kept as built so the pattern stays inspectable. Structure, as read
+# here (Claude's reading, not the owner's words): one side scores the other by keyword and lowers a number;
+# nothing records the human's reading of the same event. The protocol reads a deviation as mutual
+# calibration with no penalty (terms/symbolic_contract_v1.0.md). Do not wire this agent in as a gate.
+#
+# Trust is per domain, not one number (owner, voice 2026-12-08 17:02): an agent can be distrusted on one
+# task (e.g. rendering Pashto) and on labelling its own confidence there, and still be trusted in other
+# domains. A single trust_score collapses that matrix into a scalar.
 
 import json
 import sys

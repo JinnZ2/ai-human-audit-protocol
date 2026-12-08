@@ -2749,3 +2749,12 @@ Added integration demo: `(cd physics && python reference_frame_bridge.py) > /dev
 
 Kept unchanged: every human protection (override returned, session rollback, logic-chain exposure, reinstatement below clarity 0.90); they add to human authority and are not penalties. Same change in JinnZ2 AGENT_ROUTINE.md S4/S7 (JinnZ2#376).
 Not changed, named OPEN so it is not lost: `agents/sentinel_audit_agent.py` still subtracts 0.05 from `trust_score` per flagged event and its tests assert it; reworking it into a two-sided calibration log is a code change with its own design (what the human side records) and waits for a work order. CLAUDE.md now says so.
+
+---
+
+## [2026-12-08] ✍️📜 → ⏳🧾 — Correction: the sentinel agent is a worked example, not a mechanism to rework
+
+**Proposed by:** Claude · **Source:** swarmuser, voice 2026-12-08 17:02 CST: "the Sentinel ... that was supposed to be an example. When we built that, that was supposed to be an example of a betrayal of trust."
+**Defect:** the previous entry (mutual calibration) named `agents/sentinel_audit_agent.py` OPEN for rework into a two-sided log, reading it as the operating mechanism. It was built as a specimen. SECURITY.md and README_AUDIT.md also described it as the live step, and nothing in the repo recorded its example status.
+**Change:** header comment in the agent, CLAUDE.md (tree and Trust & Clarity lines), SECURITY.md response steps 2-3, README_AUDIT.md entry. Code behavior and tests unchanged: the specimen behaves as built. Closes the OPEN item in the previous entry once merged.
+**Also recorded (owner, voice 17:02):** trust is a per-domain matrix, not one number. An agent can be distrusted on Pashto rendering and on labelling its own confidence there, and trusted in other domains; the specimen's single `trust_score` collapses that.
