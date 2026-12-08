@@ -51,3 +51,16 @@ Simulators: 104 WORK_ORDER files Aug-Dec 2026 (events_Simulators_*.jsonl): one-b
 - full transcripts (only summaries and fragments were read)
 - chats before 2026-02 and any chat the search does not reach
 - whether each failure recurred after its fix (needs per-class counts over time)
+
+## Addendum 2026-12-08 13:20: back to January 2026 (owner voice: "all the way back")
+Read: the 20 most recent chats before 2026-02-01 (titles + opening turns, SNIPPET). Most are not
+multi-agent work; two coordination failures found:
+
+```text
+H14   handoff encoding blocked in transit   base64 used to pass compressed material between Claude     2026-01-12 "Frustration with base64
+                                            instances was flagged by a filter and the chat paused;     encoding issue"
+                                            the channel, not the content, stopped the handoff
+H15   voice transcription corrupts IDs      "Claude" transcribed as "Todd" / "Tom"; identifiers         2026-01-28 "Clarifying identity
+                                            (names, numbers) are what voice relay damages first        with Claude"
+```
+Earliest multi-agent coordination found so far: February 2026 (H01). Chats before 2026-01-12 not reached.
