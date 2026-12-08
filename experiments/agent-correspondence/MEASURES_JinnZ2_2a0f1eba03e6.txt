@@ -1,0 +1,91 @@
+{
+ "orders": 37,
+ "orders_with_return": 31,
+ "return_files": 206,
+ "returns_as_wo_agent_pairs": 185,
+ "agent_read_from": {
+  "UNKNOWN": 5,
+  "filename-field-2": 78,
+  "path-token": 123
+ },
+ "returns_without_wo_in_name": 9,
+ "returns_wo_without_order_file": 69,
+ "orphan_wo_sample": [
+  "WO-A1",
+  "WO-A1b",
+  "WO-G5",
+  "WO-G6",
+  "WO-GB1",
+  "WO-GB2",
+  "WO-GR10",
+  "WO-GR11",
+  "WO-GR12",
+  "WO-GR13",
+  "WO-GR4",
+  "WO-GR5",
+  "WO-GR6",
+  "WO-GR7",
+  "WO-GR8"
+ ],
+ "formats": {
+  "md": 41,
+  "py": 2,
+  "txt": 41,
+  "json": 1,
+  "sh": 2,
+  "docx": 18,
+  "zip": 100,
+  "jsonl": 1
+ },
+ "agents": {
+  "null": 5,
+  "gpt": 53,
+  "indus": 56,
+  "kimi": 37,
+  "kimi-okcomputer": 3,
+  "aisha": 18,
+  "bus": 1,
+  "grok": 27,
+  "sarvamindus": 6
+ },
+ "events_with_commit_trailers": 259,
+ "events": 349
+}
+per order (wo, returns, families, first_h, last_h, neg):
+  WO-K12           2 moonshot                                     1.58     1.58 0
+  WO-X3            5 moonshot,openai,sarvam,xai                   0.34     0.87 0
+  WO-X4            0                                              None     None 0
+  WO-X6            0                                              None     None 0
+  WO-X7            0                                              None     None 0
+  WO-X8            0                                              None     None 0
+  WO-X9            0                                              None     None 0
+  WO-X10           4 moonshot,openai,sarvam,xai                   0.37     0.37 0
+  WO-X11           4 moonshot,openai,sarvam,xai                   0.39     0.39 0
+  WO-I21           1 sarvam                                       0.12     0.12 0
+  WO-I22           1 sarvam                                       0.07     0.07 0
+  WO-X12           4 moonshot,openai,sarvam,xai                   0.46     0.46 0
+  WO-X13           4 moonshot,openai,sarvam,xai                   0.39     0.53 0
+  WO-X14           5 moonshot,openai,sarvam,xai                   0.75     1.09 0
+  WO-X15          15 ?,aisha,moonshot,openai,sarvam,xai            0.2     1.25 0
+  WO-X16           5 aisha,moonshot,openai,sarvam,xai             0.35     0.73 0
+  WO-X17           4 moonshot,openai,sarvam,xai                    0.6      0.6 0
+  WO-X18           6 aisha,moonshot,openai,sarvam,xai             0.49     4.79 0
+  WO-X19           6 aisha,moonshot,openai,sarvam,xai             0.05     0.52 0
+  WO-X20           4 moonshot,openai,sarvam,xai                   0.96     1.32 0
+  WO-X21           5 aisha,moonshot,openai,sarvam,xai             0.09     0.75 0
+  WO-X22           5 moonshot,openai,sarvam,xai                   0.19     0.81 0
+  WO-X23           4 moonshot,openai,sarvam,xai                   0.48     0.63 0
+  WO-X24           4 moonshot,openai,sarvam,xai                   0.52     1.01 0
+  WO-X25           4 moonshot,openai,sarvam,xai                   0.24     2.22 0
+  WO-X26           1 moonshot                                     0.74     0.74 0
+  WO-X27           4 moonshot,openai,sarvam,xai                   0.58     1.39 0
+  WO-X28           3 openai,sarvam,xai                            0.42     0.95 0
+  WO-X29           3 moonshot,sarvam,xai                          0.42     0.95 0
+  WO-X30           1 openai                                       0.24     0.24 0
+  WO-X31           2 sarvam,xai                                   0.24     0.24 0
+  WO-X32           1 sarvam                                       0.17     0.17 0
+  WO-X33           2 openai,sarvam                                0.82     0.82 0
+  WO-X34           0                                              None     None 0
+  WO-X35           3 moonshot,xai                                 0.11     1.09 0
+  WO-SEC-PY        3 moonshot,openai,sarvam                       0.02     0.02 0
+  WO-STANDIN       2 openai,sarvam                                0.28     0.28 0
