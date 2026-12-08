@@ -2690,3 +2690,9 @@ Added integration demo: `(cd physics && python reference_frame_bridge.py) > /dev
 - **`physics/legacy_trap_detector.py`** — receives `maintain_frac`. High maintain_frac (0.645 in demo) means the system keeps its configuration locked even as its environment drifts — the quantitative form of the "told more than shown" failure.
 - **`physics/substrate_scope_validator.py`** — receives a symmetric envelope of width `envelope_width` (0.117 in demo). The narrow envelope exposes how a high-gap system claims broad capability while demonstrating only a thin slice of it in the field.
 - **`physics/reference_frame_drift.py`** — if located is falling over time (drift), `carrier_state` called on each timestep produces a widening `maintain_frac` and a narrowing `envelope_width` — the structural form of the broken-thermostat trajectory.
+
+## 2026-12-08 - experiments/agent-correspondence (new, experiment in progress)
+- change_type: addition · section: experiments/ · consent: owner, voice 2026-12-08 ("It could even go into like
+  the AI human protocols ... as like part of the experiments that are in progress")
+- extract.py + snapshot of JinnZ2 dispatch traffic as events + first measures; README states question, data, limits.
+- Claude's protocol design is sealed (JinnZ2 dispatch/seals/2026-12-08_WO-CORR.json); families design from the same data.
