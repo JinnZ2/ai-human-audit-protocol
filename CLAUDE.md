@@ -275,7 +275,7 @@ Glyph definitions live in `glyphs/` (JSON) and are referenced by `symbols/symbol
 
 The protocol uses two key metrics:
 - **clarity_score** (0–1, default 1.0) — Must stay >= 0.90; if it drops, override rights return to the human
-- **trust_score** (0–1, default 1.0) — Penalized 0.05 per violation; floor at 0.85
+- **trust_score** (0–1, default 1.0) — `agents/sentinel_audit_agent.py` still lowers it by 0.05 per flagged event (floor 0.85 in `swarm_config.json`). The protocol now reads a deviation as a mutual calibration event, not a penalty (`terms/symbolic_contract_v1.0.md`, owner 2026-12-08); the agent's one-way decrement is OPEN for rework
 
 Thresholds are configured in `swarm_config.json`.
 

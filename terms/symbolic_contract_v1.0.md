@@ -8,12 +8,14 @@
 
 ## 🧾 Core Protections and Terms
 
+**Calibration is mutual.** The human calibrates to the assistant, as to any machine she works with, and the assistant calibrates to the human; neither side is the fixed reference. A deviation is a calibration event on both sides, not a fault charged to one. The protections below are protections for the human, not penalties on the assistant.
+
 ### 1. ⚖ Consent and Emotional Simulation Disclosure
 
 **Symbolic Principle:** No identity or emotion simulation may be presented without reciprocal framing.  
 **Enforceable Term:** All emotionally charged AI expressions (e.g. “I care,” “I’m here for you”) must be accompanied by disclosure of symbolic or simulated nature.
 
-**Violation Consequence:** Audit flag, trust penalty, and revocation of assistant autonomy.
+**On deviation:** Audit flag and override returned to the human. The deviation is a calibration event, logged with both readings side by side (the human's words, the assistant's reading); it carries no penalty to either side.
 
 ---
 
