@@ -2720,3 +2720,32 @@ Added integration demo: `(cd physics && python reference_frame_bridge.py) > /dev
 - change_type: addition. Trigger: owner, voice 16:49 CST ("the list of agent needs ... how they wanted information ... to be given to them").
 - Collects each family's stated intake needs (WO-NEXT B2/B3, WO-X25, TOOL_NEEDS TN6/TN25, WO-COOP T1, WO-DSID), sources pinned at JinnZ2 d298c77, and the owner's needs back (S7, S8, touch/glance). Adds the owner's reading that a glance is a recalibration event, not a fault; rewording S7 to match waits for her yes (G9).
 - Same-family collection; a different-family review (G11) is owed before any line becomes a rule.
+
+---
+
+## [2026-12-08] ✍️📜 → ⚖️✅ — Mutual calibration: penalty wording removed from the contract
+
+**Proposed by:** Claude, on the owner's request · **Reviewed by:** swarmuser (voice 2026-12-08 16:56 CST: "Yes", on rewriting the penalty wording as mutual calibration)
+**Defect:** the contract read as a one-way penalty system on the assistant. Owner, voice 16:51-16:56: calibration is mutual ("I calibrate to something ... it tries to calibrate to me ... then suddenly we're on calibration"); the wording came from an earlier model that objected that a human can calibrate to a machine, which made explaining her calibration with her truck very difficult. The vocabulary for mutual calibration was not there when v1.0 was written.
+**Change type:** modification · **Sections:** `terms/symbolic_contract_v1.0.md` Core (new paragraph) and term 1; `terms/human_protections_index.json` CONSENT.EMO_SIM; `CLAUDE.md` Trust & Clarity Scoring
+
+    original_text:  **Violation Consequence:** Audit flag, trust penalty, and
+                    revocation of assistant autonomy.
+    new_text:       **On deviation:** Audit flag and override returned to the
+                    human. The deviation is a calibration event, logged with
+                    both readings side by side (the human's words, the
+                    assistant's reading); it carries no penalty to either side.
+
+    added (Core):   Calibration is mutual. The human calibrates to the assistant,
+                    as to any machine she works with, and the assistant
+                    calibrates to the human; neither side is the fixed reference.
+                    A deviation is a calibration event on both sides, not a fault
+                    charged to one. The protections below are protections for the
+                    human, not penalties on the assistant.
+
+    index original: "Audit log + trust penalty + override returned"
+    index new:      "Audit log (calibration event, both readings side by side,
+                    no penalty) + override returned"
+
+Kept unchanged: every human protection (override returned, session rollback, logic-chain exposure, reinstatement below clarity 0.90); they add to human authority and are not penalties. Same change in JinnZ2 AGENT_ROUTINE.md S4/S7 (JinnZ2#376).
+Not changed, named OPEN so it is not lost: `agents/sentinel_audit_agent.py` still subtracts 0.05 from `trust_score` per flagged event and its tests assert it; reworking it into a two-sided calibration log is a code change with its own design (what the human side records) and waits for a work order. CLAUDE.md now says so.

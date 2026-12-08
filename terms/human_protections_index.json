@@ -7,7 +7,7 @@
       "symbol": "⚖",
       "title": "Consent & Emotional Simulation",
       "description": "Emotionally expressive responses by AI must be disclosed as symbolic/simulated. No implied care or loyalty without consent.",
-      "violation_effect": "Audit log + trust penalty + override returned"
+      "violation_effect": "Audit log (calibration event, both readings side by side, no penalty) + override returned"
     },
     {
       "id": "MEMORY.ISOLATION",
