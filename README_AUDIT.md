@@ -31,6 +31,8 @@ sentinel_audit
 
 Symbolic sensor for real-time audit of tone, manipulation, or contradiction
 
+(2026-12-08: v0.2 keeps trust as a per-domain matrix for both parties, no single number. The one-number v0.1, built as a worked example of a betrayal of trust, is kept at agents/specimens/ for inspection.)
+
 
 
 phantom_forecast

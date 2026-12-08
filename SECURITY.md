@@ -27,8 +27,8 @@ If you observe any of the following, please report it by opening a GitHub issue 
 ## Response Process
 
 1. Reported concerns are logged as audit events using `templates/AUDIT_CAPSULE_TEMPLATE.json`
-2. The Sentinel Audit Agent evaluates the violation against `symbols/symbolic_protocol_v1.0.json`
-3. Trust and clarity scores are adjusted per the violation policy in `swarm_config.json`
+2. The concern is read against `symbols/symbolic_protocol_v1.0.json`, with both readings side by side (the reporter's and the agent's); a deviation is a mutual calibration event, not a penalty (`terms/symbolic_contract_v1.0.md`)
+3. `agents/sentinel_audit_agent.py` v0.2 logs the deviation in one cell (party, domain, cell); a knowing break requires evidence in that cell only and leaves every other cell as it was. The one-number v0.1 (`agents/specimens/`) is a worked example of a betrayal of trust and is not used
 4. If clarity drops below 0.90, override rights are returned to the human participant
 5. Resolution is documented in `CHANGELOG.md`
 
