@@ -107,8 +107,8 @@ The owner works from the cab: voice in, one finger out, eyes on the road.
   - an expected delay (reception, a spinner) clears in a millisecond glance and counts as environment, logged apart
   - an unexpected change (a moved button, a changed format) means she adapts, usually at her next stop
   - log it per app with when she recalibrated; it does not count against the agent
-  - The S7 wording in AGENT_ROUTINE ("cost", "models that move things on you will show up") reads as a penalty. A
-    rewrite to this framing is a rule change (G9) and waits for her yes.
+  - Applied on her yes (voice 16:56): AGENT_ROUTINE S4/S7 reworded as mutual calibration (JinnZ2#376), and the
+    contract's penalty wording removed here (terms/symbolic_contract_v1.0.md, PR #31).
 - When reading her: `dispatch/FIELD_HEADER.txt` (layout and consequence, technical terms first, labels hedged
   separately from what she saw).
 
