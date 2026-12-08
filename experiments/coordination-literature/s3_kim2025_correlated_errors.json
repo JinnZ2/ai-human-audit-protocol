@@ -1,0 +1,105 @@
+{
+  "schema": "study-aperture/2",
+  "title": "Kim, Garg, Peng & Garg (2025): Correlated Errors in Large Language Models",
+  "pub_type": "EMPIRICAL",
+  "citation": "arXiv 2506.07962; PMLR v267 (ICML 2025); https://arxiv.org/abs/2506.07962",
+  "materials": "Abstract, introduction, results summary and limitations, through a fetch tool (model-written summary). Per-model tables and regressions NOT read.",
+  "decision_context": "Same request as S1. Routed to the independence question in WO-COOP and WO-CORR: does counting vendors count independent checks?",
+  "sources": [
+    {
+      "id": "S1",
+      "location": "https://arxiv.org/abs/2506.07962",
+      "depth": "FULL_TEXT",
+      "detail": "sections returned by a fetch tool as a model-written summary, not verbatim text",
+      "basis": "Abstract, introduction, results summary and limitations, through a fetch tool",
+      "sections": [
+        "abstract",
+        "introduction",
+        "results",
+        "limitations"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "text": "When two models both answer wrong, they pick the same wrong answer about 60% of the time on HELM (chance about 1/3)",
+      "evidence_location": "results",
+      "support": "PARTIALLY_SUPPORTED",
+      "measurand": "agreement on the wrong option given both wrong",
+      "grade": "MEASURED_PRESENT",
+      "falsifiers": "With an answer-popularity baseline (not uniform chance) the excess agreement disappears.",
+      "label": "OBSERVED",
+      "source": "https://arxiv.org/abs/2506.07962",
+      "range": "multiple-choice benchmarks; wrong answers treated as interchangeable when computing chance",
+      "rests_on": [
+        {
+          "source": "S1",
+          "depth": "FULL_TEXT",
+          "section": "results"
+        }
+      ],
+      "central": true
+    },
+    {
+      "id": "C2",
+      "text": "Shared developer, shared architecture, larger size and higher accuracy each raise error agreement; these features explain 34-62% of it",
+      "evidence_location": "results",
+      "support": "PARTIALLY_SUPPORTED",
+      "measurand": "error agreement regressed on model features",
+      "grade": "MEASURED_PRESENT",
+      "falsifiers": "Within one developer the architecture and size effects vanish.",
+      "label": "OBSERVED",
+      "source": "https://arxiv.org/abs/2506.07962",
+      "rests_on": [
+        {
+          "source": "S1",
+          "depth": "FULL_TEXT",
+          "section": "results"
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "text": "An LLM used as judge inflates scores of less accurate models from its own provider",
+      "evidence_location": "results",
+      "support": "UNDETERMINED",
+      "grade": "UNDECLARED",
+      "falsifiers": "Judge bias toward the same provider is absent when the judged answers are blinded for style.",
+      "label": "OBSERVED",
+      "source": "https://arxiv.org/abs/2506.07962",
+      "rests_on": [
+        {
+          "source": "S1",
+          "depth": "FULL_TEXT",
+          "section": "results"
+        }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "id": "T09",
+      "card": "09",
+      "state": "RUN",
+      "output": "Control: agreement expected by chance among wrong options. The choice of chance model is the weak point (see C1 falsifier).",
+      "source": "https://arxiv.org/abs/2506.07962"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "text": "Should a check by a second model family count as an independent check in WO-COOP / WO-CORR, or does it need a stated decorrelation basis?",
+      "state": "UNRESOLVED"
+    }
+  ],
+  "notes": "UNDECLARED",
+  "design_checks": [
+    {
+      "check": "selection",
+      "state": "CHECKED",
+      "finding": "HF leaderboard 349 models x 12,032 questions; HELM 71 models x 14,042 questions; resume screening with 20 LLMs. Multiple-choice only.",
+      "source": "https://arxiv.org/abs/2506.07962"
+    }
+  ]
+}

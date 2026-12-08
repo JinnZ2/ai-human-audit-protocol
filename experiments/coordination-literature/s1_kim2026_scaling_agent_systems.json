@@ -1,0 +1,130 @@
+{
+  "schema": "study-aperture/2",
+  "title": "Kim et al. (2026): Towards a Science of Scaling Agent Systems",
+  "pub_type": "EMPIRICAL",
+  "citation": "arXiv 2512.08296 v3 (Apr 2026); https://arxiv.org/abs/2512.08296",
+  "materials": "Abstract, Section 1, Section 3 and the limitations section, through a fetch tool (model-written summary). Tables, appendices, per-benchmark results and code NOT read.",
+  "decision_context": "Asked by the operator 2026-12-08: what studies find on agent communication and coordination. Routed to WO-COOP (when hierarchy is needed; cooperation across unequal abilities). No decision owner beyond the operator.",
+  "sources": [
+    {
+      "id": "S1",
+      "location": "https://arxiv.org/abs/2512.08296",
+      "depth": "FULL_TEXT",
+      "detail": "sections returned by a fetch tool as a model-written summary, not verbatim text",
+      "basis": "Abstract, Section 1, Section 3 and the limitations section, through a fetch tool",
+      "sections": [
+        "abstract",
+        "section 1",
+        "section 3",
+        "limitations"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "text": "Independent multi-agent systems amplify trace-level errors about 17.2x against a single agent; centralized systems about 4.4x",
+      "evidence_location": "abstract; section 1",
+      "support": "PARTIALLY_SUPPORTED",
+      "measurand": "error amplification at trace level, by architecture",
+      "grade": "MEASURED_PRESENT",
+      "falsifiers": "A replication with heterogeneous base models in one configuration shows independent and centralized amplification within each other's interval.",
+      "label": "OBSERVED",
+      "source": "https://arxiv.org/abs/2512.08296",
+      "range": "homogeneous base model per configuration; 6 benchmarks",
+      "rests_on": [
+        {
+          "source": "S1",
+          "depth": "FULL_TEXT",
+          "section": "section 1"
+        }
+      ],
+      "central": true
+    },
+    {
+      "id": "C2",
+      "text": "Centralized coordination gains about +80.8% on decomposable financial reasoning; decentralized about +9.2% on web navigation; on sequential planning every multi-agent architecture loses 39-70%",
+      "evidence_location": "abstract; section 1",
+      "support": "PARTIALLY_SUPPORTED",
+      "measurand": "task score relative to single agent, by task structure and architecture",
+      "grade": "MEASURED_PRESENT",
+      "falsifiers": "The sequential-planning loss disappears when the 20-instance subsets are replaced by full benchmarks.",
+      "label": "OBSERVED",
+      "source": "https://arxiv.org/abs/2512.08296",
+      "rests_on": [
+        {
+          "source": "S1",
+          "depth": "FULL_TEXT",
+          "section": "section 1"
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "text": "Above about 45% single-agent accuracy, adding agents gives negative returns (beta -0.236, p 0.004)",
+      "evidence_location": "abstract; section 1",
+      "support": "PARTIALLY_SUPPORTED",
+      "measurand": "marginal return of multi-agent coordination vs single-agent baseline accuracy",
+      "grade": "MEASURED_PRESENT",
+      "falsifiers": "The coefficient loses sign or significance when task-grounded capability replaces the benchmark accuracy measure.",
+      "label": "OBSERVED",
+      "source": "https://arxiv.org/abs/2512.08296",
+      "rests_on": [
+        {
+          "source": "S1",
+          "depth": "FULL_TEXT",
+          "section": "section 1"
+        }
+      ]
+    },
+    {
+      "id": "C4",
+      "text": "A mixed-effects model predicts the best architecture for held-out configurations 87% of the time (cross-validated R2 0.373, 0.413 with task-grounded capability)",
+      "evidence_location": "abstract",
+      "support": "UNDETERMINED",
+      "grade": "UNDECLARED",
+      "falsifiers": "Held-out prediction on configurations with heterogeneous base models falls to the majority-class rate.",
+      "label": "DERIVED",
+      "source": "https://arxiv.org/abs/2512.08296",
+      "rests_on": [
+        {
+          "source": "S1",
+          "depth": "FULL_TEXT",
+          "section": "abstract"
+        }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "id": "T09",
+      "card": "09",
+      "state": "RUN",
+      "output": "Control present: single-agent system (SAS) at matched model and budget is the baseline for every architecture.",
+      "source": "https://arxiv.org/abs/2512.08296"
+    },
+    {
+      "id": "T03",
+      "card": "03",
+      "state": "DECLINED",
+      "declined_reason": "Author and affiliation lists were not read; no independence claim across S1-S4 is made.",
+      "source": "https://arxiv.org/abs/2512.08296"
+    }
+  ],
+  "decisions": [],
+  "notes": "UNDECLARED",
+  "design_checks": [
+    {
+      "check": "selection",
+      "state": "CHECKED",
+      "finding": "260 configurations, 6 benchmarks, 5 architectures (single agent, independent, centralized, decentralized, hybrid), 3 model families. Within a configuration all agents share one base model; 13 heterogeneous configurations only, called preliminary.",
+      "source": "https://arxiv.org/abs/2512.08296"
+    },
+    {
+      "check": "uncertainty",
+      "state": "CHECKED",
+      "finding": "Bootstrap (10,000) stated. SWE-bench Verified and Terminal-Bench use 20-instance subsets; other benchmarks 50-100. Seeds not stated in the sections read.",
+      "source": "https://arxiv.org/abs/2512.08296"
+    }
+  ]
+}

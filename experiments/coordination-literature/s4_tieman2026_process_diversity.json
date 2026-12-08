@@ -1,0 +1,99 @@
+{
+  "schema": "study-aperture/2",
+  "title": "Tieman & Markou (2026): Inferred Generative-Process Diversity Predicts Correlated Failure Across Language Models",
+  "pub_type": "EMPIRICAL",
+  "citation": "arXiv 2609.03422; https://arxiv.org/abs/2609.03422",
+  "materials": "Abstract, methods summary, results and limitations, through a fetch tool (model-written summary). Code, per-benchmark tables and compressor details NOT read.",
+  "decision_context": "Same request as S1. Routed to the same independence question as S3: is there a measurable proxy for decorrelation better than vendor name?",
+  "sources": [
+    {
+      "id": "S1",
+      "location": "https://arxiv.org/abs/2609.03422",
+      "depth": "FULL_TEXT",
+      "detail": "sections returned by a fetch tool as a model-written summary, not verbatim text",
+      "basis": "Abstract, methods summary, results and limitations, through a fetch tool",
+      "sections": [
+        "abstract",
+        "methods",
+        "results",
+        "limitations"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "text": "Distance between models' inferred generative processes (compression distance on outputs, residualised against a byte-shuffle control) predicts lower shared failure: partial Spearman -0.216 [-0.309, -0.122], negative on all 10 benchmarks",
+      "evidence_location": "results",
+      "support": "PARTIALLY_SUPPORTED",
+      "measurand": "pairwise shared-failure rate vs inferred process distance",
+      "grade": "MEASURED_PRESENT",
+      "falsifiers": "The association loses sign under other compressors (the authors report it weaker under bzip2/gzip).",
+      "label": "OBSERVED",
+      "source": "https://arxiv.org/abs/2609.03422",
+      "range": "closed-form benchmarks; PPMd compressor",
+      "rests_on": [
+        {
+          "source": "S1",
+          "depth": "FULL_TEXT",
+          "section": "results"
+        }
+      ],
+      "central": true
+    },
+    {
+      "id": "C2",
+      "text": "Semantic distance between outputs does not reduce shared failure (+0.160); process-diverse ensembles give fewer majority-vote errors (11.4 vs 12.7 per 100, difference -1.26 [-2.17, -0.35])",
+      "evidence_location": "results",
+      "support": "PARTIALLY_SUPPORTED",
+      "measurand": "majority-vote error per 100 items, diverse vs matched ensembles",
+      "grade": "MEASURED_PRESENT",
+      "falsifiers": "The ensemble difference crosses zero on a held-out benchmark set.",
+      "label": "OBSERVED",
+      "source": "https://arxiv.org/abs/2609.03422",
+      "rests_on": [
+        {
+          "source": "S1",
+          "depth": "FULL_TEXT",
+          "section": "results"
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "text": "Whether the association carries over to multi-agent systems is stated by the authors as a hypothesis for future work",
+      "evidence_location": "limitations",
+      "support": "UNTESTED",
+      "grade": "UNDECLARED",
+      "falsifiers": "A multi-agent replication finds no relation between process distance and shared failure.",
+      "label": "PROPOSED",
+      "source": "https://arxiv.org/abs/2609.03422",
+      "rests_on": [
+        {
+          "source": "S1",
+          "depth": "FULL_TEXT",
+          "section": "limitations"
+        }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "id": "T09",
+      "card": "09",
+      "state": "RUN",
+      "output": "Control: byte-shuffled outputs give the compression baseline that the process distance is residualised against.",
+      "source": "https://arxiv.org/abs/2609.03422"
+    }
+  ],
+  "decisions": [],
+  "notes": "UNDECLARED",
+  "design_checks": [
+    {
+      "check": "selection",
+      "state": "CHECKED",
+      "finding": "38 models, about 190k generations, 10 closed-form benchmarks.",
+      "source": "https://arxiv.org/abs/2609.03422"
+    }
+  ]
+}

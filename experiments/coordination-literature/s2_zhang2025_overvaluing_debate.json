@@ -1,0 +1,63 @@
+{
+  "schema": "study-aperture/2",
+  "title": "Zhang et al. (2025): Stop Overvaluing Multi-Agent Debate",
+  "pub_type": "EMPIRICAL",
+  "citation": "arXiv 2502.08788 v3 (June 2025); https://arxiv.org/abs/2502.08788",
+  "materials": "Abstract only, through a fetch tool (model-written summary). Body, tables and numbers NOT read.",
+  "decision_context": "Same request as S1. Routed to WO-COOP part A (cooperation across unequal abilities: does mixing model families help?).",
+  "sources": [
+    {
+      "id": "S1",
+      "location": "https://arxiv.org/abs/2502.08788",
+      "depth": "ABSTRACT",
+      "basis": "Abstract only, through a fetch tool"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "text": "Across 5 debate methods, 9 benchmarks and 4 models, multi-agent debate often fails to beat chain-of-thought and self-consistency at equal budget",
+      "evidence_location": "abstract",
+      "support": "UNTESTED",
+      "grade": "UNDECLARED",
+      "falsifiers": "The body's tables show debate above both baselines on most benchmark-model pairs.",
+      "label": "OBSERVED",
+      "source": "https://arxiv.org/abs/2502.08788",
+      "rests_on": [
+        {
+          "source": "S1",
+          "depth": "ABSTRACT"
+        }
+      ],
+      "central": true
+    },
+    {
+      "id": "C2",
+      "text": "Model heterogeneity is described as a 'universal antidote' that improves debate",
+      "evidence_location": "abstract; no numbers seen",
+      "support": "UNTESTED",
+      "grade": "UNDECLARED",
+      "falsifiers": "The heterogeneous-debate gain is inside the run-to-run spread.",
+      "label": "OBSERVED",
+      "source": "https://arxiv.org/abs/2502.08788",
+      "rests_on": [
+        {
+          "source": "S1",
+          "depth": "ABSTRACT"
+        }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "id": "T09",
+      "card": "09",
+      "state": "RUN",
+      "output": "Control named in the abstract: single-agent CoT and Self-Consistency. Budget matching not seen.",
+      "source": "https://arxiv.org/abs/2502.08788"
+    }
+  ],
+  "decisions": [],
+  "notes": "UNDECLARED",
+  "design_checks": []
+}
