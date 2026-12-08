@@ -38,9 +38,14 @@ so changing any byte makes it a different image. The body holds:
 |---|---|---|
 | e662f1d2643caeb4 | python -I keeps the script folder off sys.path on 3.9 and 3.10 (WO-SEC-PY) | PASS against JinnZ2 f462d37 |
 | 6a6cd1f613a30b54 | GitHub Ed25519 host key -> SHA256 fingerprint (recomputed) | PASS; the recompute passes with no clone |
+| 78924c4ea378fea4 | Thompson Hill: engine out on the descent into Duluth, stop assembled (added 2026-12-08) | PASS against Simulators 800498b and JinnZ2 f514de4 |
 
-**Refused:** `candidates/thompson_hill.json` has two open items: exit 37 is OPEN (WO-X30 C), and the
-place identification is OPEN (WO-X29 B). It was named aloud as solid; the record says otherwise.
+**Correction (2026-12-08):** Thompson Hill was first refused as a candidate on two "open" items: exit 37 OPEN
+(WO-X30 C) and place identification OPEN (WO-X29 B). Both had already been settled by the owner. Exit 37 in the
+record was the 37th Street exit on the Duluth descent, after the label lost its street, and I-94 exit 37 at Rothsay
+is a separate event (Simulators grade-stop.json corrections, 2026-12-08 07:45-07:51). The refusal read stale
+lines in the WO-X29/X30 results. Those lines and the JinnZ2 case file were synced (JinnZ2 #343), and the case is
+now an image. Lesson for `make`: an open item must be checked against the newest record, not the first one found.
 
 ## Serving images to agents (MCP)
 

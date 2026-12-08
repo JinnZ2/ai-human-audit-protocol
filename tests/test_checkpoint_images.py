@@ -138,14 +138,18 @@ def test_mcp_list_and_read(repo, tmp_path):
 
 def test_seeded_images_are_self_consistent():
     recs = images.all_images(images.DEFAULT_DIR)
-    assert len(recs) >= 2
+    assert len(recs) >= 3
     for rec in recs:
         rep = images.verify(rec["digest"], {}, images.DEFAULT_DIR)
         assert rep["state"] in ("PASS", "NOT_EVALUABLE")  # repo absent in CI: never FAIL
         assert rep["items"][0]["state"] == "PASS"
 
 
-def test_thompson_hill_candidate_still_refused():
-    s = json.loads((D / "candidates" / "thompson_hill.json").read_text())
+def test_open_items_refusal_is_by_rule_not_by_file():
+    # The Thompson Hill candidate was refused on two "open" items that the owner had
+    # already settled (exit 37 = 37th Street, label drift; Rothsay a separate event).
+    # It is now an image. The refusal rule itself stays: open items refuse.
+    s = {"title": "t", "claim": "c", "scope": "s", "evidence": ["e"], "sources": [],
+         "recompute": [], "made_by": "x", "made_on": "2026-12-08", "open_items": ["unsettled"]}
     with pytest.raises(images.OpenItems):
         images.make(s, {}, Path("/nonexistent"))
