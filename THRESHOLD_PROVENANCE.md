@@ -8,6 +8,8 @@ Source table: JinnZ2/JinnZ2 `dispatch/returns/WO-BIN-KIMI/WO-BIN_Kimi.md` (36 ro
 
 Why (18:53-18:55): early work was hard because the concepts were not weighted in the corpus, the corpus was small, safety filters were rigid on ideas outside it, and the tools now in use could not be built then. The model approximated her concepts with the words she had then; she was learning the English terms as she calibrated with the models. The calibration ran both ways.
 
+Her part (voice 18:58): "I did not have English words. A lot of these, the concepts are in glyphs or shapes, or fields or forms of physics. And so the concepts are there." The concepts existed in full in those forms; the gap was the English used to explain them to a language model at the time, not the concepts. So an unanchored number here is a translation artifact of that step, and re-engineering it means going back to the concept (shape, field, physics), not to the old wording.
+
 Reading: every numeric cut below with no engineering anchor is a model-era approximation, kept as the record of what was done with what was available. Values are unchanged. Each is OPEN: engineer the cut from evidence (stringent engineering standard where evidence is in doubt) and add a third state for readings too close to a cut. Superseded values are noted, never deleted. Where the owner remembers a specific basis, that row is read individually and this rule yields.
 
 Each listed gate line carries the comment `# THRESHOLD_PROVENANCE.md: ...` pointing here.
