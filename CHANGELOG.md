@@ -2833,3 +2833,10 @@ Open: `swarm_config.json` `trust_threshold` (0.85) is read by nothing in v0.2; l
 **Change type:** one note field added; no value or procedure text changed.
 **Clarification:** the per-cell count stays; small responses in separate cells also sum (forest case: low beetle load in several trees). Weighting and what the sum triggers are OPEN.
 **Consent:** owner, voice, same turn.
+
+## [2026-12-08] ✍️📜 → ⏳🧾 — swarm_config.json: couldn't vs wouldn't
+
+**Source:** swarmuser, voice 2026-12-08 19:25 CST, answering WO-TRUST3 (GPT G5, Indus 2e: capacity and willing breach leave the same record). Quoted in `max_violations_couldnt_vs_wouldnt`.
+**Change type:** one note field added; no value or procedure text changed.
+**Clarification:** a report made beforehand, with a later time offered on the other party's schedule, is not a break. OPEN: when the report itself cannot be made in time.
+**Consent:** owner, voice, same turn.
