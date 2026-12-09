@@ -2904,3 +2904,10 @@ Open: `swarm_config.json` `trust_threshold` (0.85) is read by nothing in v0.2; l
 **Regression found and repaired (Claude's, from #55):** `query` appended FELT_NO_DATA at the first step and `bridges` counted every `_felt` entry against confidence, so a no-data reading lowered confidence like a trigger. `bridges.trajectory_to_frame_reading` now counts only triggers (FELT_CONTENT and FELT_NO_DATA excluded; non-string events unchanged).
 **OPEN:** the sensor reads drift only; "managed, with a plan and trajectory" is not read.
 **Tests:** 1831 passed (one added: every step reports a state; bridges counts only triggers); integration demos run.
+
+## [2026-12-08] ✍️📜 → ⏳🧾 — swarm_config.json: proof ladder for a repeated reason
+
+**Source:** swarmuser, voice 2026-12-08 19:56 CST, answering the OPEN items in `max_violations_after_the_fact`. Quoted in `max_violations_after_the_fact_proof`.
+**Change type:** one note field added; no value or procedure text changed.
+**Clarification:** first time the report is taken; second time direct evidence from the party (pictures); third time an independent third-party record (police report).
+**Consent:** owner, voice, same turn.
