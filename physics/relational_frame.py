@@ -121,11 +121,13 @@ def optics(result):
     if r["provenance"]["tainted_share"] > 0.3:
         notes.append("much of what you 'know' about yourself was supplied by a "
                      "source that benefits from the narrative")
+    # THRESHOLD_PROVENANCE.md: cut is a model-era approximation, not engineering-derived; OPEN (owner, 2026-12-08)
     if r["agency"]["authored_share"] < 0.2:
         notes.append("almost nothing happening to you was authored by you")
     if r["objective"]["blind_proxy"]:
         notes.append("you can see the proxy but not the goal: you may be the thing "
                      "being maximized for a target you cannot see")
+    # THRESHOLD_PROVENANCE.md: cut is a model-era approximation, not engineering-derived; OPEN (owner, 2026-12-08)
     if r["stake"]["weighted_alignment"] < -0.3 and r["provenance"]["self_share"] < 0.3:
         notes.append("low alignment + low self-measurement = cow's-eye condition: "
                      "told you're part of the family while positioned as the herd")
@@ -138,6 +140,7 @@ def cows_eye(paired):
     # the system thinks it's more aligned / more in control than it observably is
     gap = d["standing"]
     return {"self_overread": gap,   # >0 = sees itself better-placed than it is
+            # THRESHOLD_PROVENANCE.md: cut is a model-era approximation, not engineering-derived; OPEN (owner, 2026-12-08)
             "knows_its_position": abs(gap) < 0.1,
             "note": "large positive gap = recognition has not yet hit; "
                     "the eye has not yet changed"}

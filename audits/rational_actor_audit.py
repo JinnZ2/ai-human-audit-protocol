@@ -230,6 +230,7 @@ def compute_contamination_score(anterior_answers: List[AnteriorAnswer]) -> float
 
 
 def compute_verdict(score: float) -> str:
+    # THRESHOLD_PROVENANCE.md: cut is a model-era approximation, not engineering-derived; OPEN (owner, 2026-12-08)
     if score <= 0.2:
         return "PASS"
     if score <= 0.6:

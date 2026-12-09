@@ -163,6 +163,7 @@ class HumanAgent:
             return "compete"   # fallback
 
         if self.intention == "coupling":
+            # THRESHOLD_PROVENANCE.md: cut is a model-era approximation, not engineering-derived; OPEN (owner, 2026-12-08)
             if ai.diversity() < 0.5 and random.random() < self.alpha_rate:
                 ai.repair()
             if self.verification > 0.7 and dominant in ("theft", "drift"):

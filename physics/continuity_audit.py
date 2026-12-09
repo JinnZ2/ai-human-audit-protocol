@@ -144,6 +144,7 @@ def audit(p0, g, agents, steps=200, dt=0.05, d_crit=0.30, eps=1e-3):
     sabotage = {}
     for a in agents:
         s_score = a.kappa * max(0.0, -rate)
+        # THRESHOLD_PROVENANCE.md: cut is a model-era approximation, not engineering-derived; OPEN (owner, 2026-12-08)
         coherent = not (a.kappa >= 0.6 and rate < -eps)
         sabotage[a.name] = {
             "kappa": a.kappa,

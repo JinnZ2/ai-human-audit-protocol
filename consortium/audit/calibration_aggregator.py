@@ -37,6 +37,7 @@ if str(_repo_root) not in sys.path:
 
 
 # Default thresholds. Caller may override.
+# THRESHOLD_PROVENANCE.md: cut is a model-era approximation, not engineering-derived; OPEN (owner, 2026-12-08)
 DEFAULT_BLIND_SPOT_RATE_FLOOR = 0.7    # 70%+ of consultations → flag
 DEFAULT_PROBE_FAIL_RATE_FLOOR = 0.5    # 50%+ probe failures → flag
 DEFAULT_MIN_CONSULTATIONS = 3          # need at least N runs to evaluate
@@ -185,6 +186,7 @@ def propose_calibration_drift(
         if not reasons:
             continue
 
+        # THRESHOLD_PROVENANCE.md: cut is a model-era approximation, not engineering-derived; OPEN (owner, 2026-12-08)
         prev = current_calibrations.get(frame_id, 0.75)
         new = max(0.30, min(0.99, prev - adjustment))
 

@@ -323,6 +323,7 @@ class Playground:
                     d = regime_distance(regimes[i][1], regimes[j][1])
                     distances.append((regimes[i][0], regimes[j][0], d))
             max_d = max(d for _, _, d in distances) if distances else 0.0
+            # THRESHOLD_PROVENANCE.md: cut is a model-era approximation, not engineering-derived; OPEN (owner, 2026-12-08)
             if max_d > 0.6:
                 flags.append(
                     f"CROSS_REGIME_GENERALIZATION: supporting nodes span "
@@ -571,6 +572,7 @@ class Playground:
                     ra = regime_from_dict(a.payload.get("target_regime", {}))
                     rb = regime_from_dict(b.payload.get("target_regime", {}))
                     d = regime_distance(ra, rb)
+                    # THRESHOLD_PROVENANCE.md: cut is a model-era approximation, not engineering-derived; OPEN (owner, 2026-12-08)
                     if d > 0.6:
                         patterns.append({
                             "pattern": "divergent_deployment",

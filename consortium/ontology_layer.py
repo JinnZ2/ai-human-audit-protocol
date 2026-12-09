@@ -181,6 +181,7 @@ def multi_query(reg: MultiEncodingRegistry,
         "coherence": coh,
         "regime_drifts": drifts,
         "trust_signal": (
+            # THRESHOLD_PROVENANCE.md: cut is a model-era approximation, not engineering-derived; OPEN (owner, 2026-12-08)
             "high" if coh.get("coherence_score", 0) > 0.66 and not drifts
             else "investigate"
         ),
