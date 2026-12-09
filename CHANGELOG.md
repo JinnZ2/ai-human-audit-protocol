@@ -2855,3 +2855,10 @@ Open: `swarm_config.json` `trust_threshold` (0.85) is read by nothing in v0.2; l
 **Also:** `max_violations_across_cells_weighting`, marked PROPOSED by Claude (Miner's-rule cumulative damage + circuit breaker), given in answer to the owner's question; not adopted; weights by experiment.
 **Change type:** two note fields added; no value or procedure text changed.
 **Consent:** owner, voice, same turn (first field). Second field is a proposal, recorded as such.
+
+## [2026-12-08] ✍️📜 → ⏳🧾 — swarm_config.json: route around the unreliable node
+
+**Source:** swarmuser, voice 2026-12-08 19:41 CST, continuing the no-replacement answer. Quoted in `max_violations_no_replacement_route_around`.
+**Change type:** one note field added; no value or procedure text changed.
+**Clarification:** gates and repeated audits are interim; the plan is to build an internal tool or internal knowledge that replaces the function. Scope: her rule, held generally among people she knows in her culture.
+**Consent:** owner, voice, same turn.
