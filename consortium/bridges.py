@@ -642,6 +642,11 @@ def _monotonic_subkind(deltas: List[float], direction: str) -> str:
     if first_avg < 1e-12:
         return f"monotonic_{direction}"
     ratio = last_avg / first_avg
+    # Cuts 0.5 / 2.0 (owner, voice 2026-12-08 18:49 CST): a model's guess at
+    # interpreting the explanation she gave, not derived from evidence. Kept,
+    # with why and the capabilities at the time. OPEN: engineer the cuts from
+    # evidence (e.g. against the series' own noise floor) and add a third
+    # state for a ratio too close to a cut to call.
     if ratio < 0.5:
         return f"saturating_{direction}"
     if ratio > 2.0:
