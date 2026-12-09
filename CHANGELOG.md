@@ -2826,3 +2826,10 @@ Open: `swarm_config.json` `trust_threshold` (0.85) is read by nothing in v0.2; l
 
 **Source:** swarmuser, voice 2026-12-08 18:53-18:56 CST: "If there is any deviation from what could be explained by my lack of words, or by some number ... that doesn't have an anchor point ... it is most likely that. And if there's any deviation from that, then I can explain."
 **Change type:** register file + one comment line above each listed gate; values unchanged; each OPEN to engineer.
+
+## [2026-12-08] ✍️📜 → ⏳🧾 — swarm_config.json: breaks also add up across cells
+
+**Source:** swarmuser, voice 2026-12-08 19:23 CST, answering WO-TRUST3 (GPT G2, Indus 2b: breaks spread one per cell never reach three anywhere). Quoted in `max_violations_across_cells`.
+**Change type:** one note field added; no value or procedure text changed.
+**Clarification:** the per-cell count stays; small responses in separate cells also sum (forest case: low beetle load in several trees). Weighting and what the sum triggers are OPEN.
+**Consent:** owner, voice, same turn.
