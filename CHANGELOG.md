@@ -2806,3 +2806,8 @@ Open: `swarm_config.json` `trust_threshold` (0.85) is read by nothing in v0.2; l
 **Source:** swarmuser, voice 2026-12-08 18:40 CST: "It was a general model, yes ... at the time it really had no idea of how to shape coherence between individuals and other entities."
 **Change type:** comment only; threshold 0.35 and behaviour unchanged.
 **Open:** engineer the cut from evidence; a third state.
+
+## [2026-12-08] ✍️📜 → ⏳🧾 — swarm_config.json: trust starts at zero; required record scales with self-trust
+
+**Source:** swarmuser, voice 2026-12-08 18:44-18:45 CST: "everything starts at ... zero ... Do you trust yourself enough to be able to keep yourself at homeostasis ... if something does go wrong? If you don't ... you're going to have to require so much more trust"; with self-trust, "you generally trust them as much as what they show you."
+**Change type:** addition to `max_violations_procedure`; 15/30 marked as example only.
