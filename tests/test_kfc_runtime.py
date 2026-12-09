@@ -301,8 +301,50 @@ class TestFeltReadingsInQuery:
         felt = traj["_felt"]
         assert len(felt) == len(traj["mulch_h2o"])
         assert all(s.startswith(("FELT_CONTENT", "FELT_NO_DATA", "FELT_TRIGGER")) for s in felt)
-        assert felt[0].startswith("FELT_NO_DATA")
-        n_trig = sum(s.startswith("FELT_TRIGGER") for s in felt)
+        # history[0] is the query-start state (WO-FELT finding 5): step 1 is already read
+        assert not felt[0].startswith("FELT_NO_DATA")
+        n_trig = sum(1 for i, s in enumerate(felt) if s.startswith("FELT_TRIGGER")
+                     and (i == 0 or not felt[i - 1].startswith("FELT_TRIGGER")))
         frame = {f.frame_id: f for f in build_consortium_frames()}["thermodynamic_geometry"]
         fr = trajectory_to_frame_reading(traj, frame, "p")
         assert f"felt_events_count={n_trig}" in fr.assumptions_required
+
+
+class TestFeltBridgeVoidAndEpisodes:
+    """WO-FELT return (Indus, 2026-12-08) findings 5 and 7, reproduced before repair:
+    all-unread read 0.70 (same as coherent); one 4-step episode cost 0.40."""
+
+    def _frame(self):
+        from consortium.collaboration_protocol import build_consortium_frames
+        return {f.frame_id: f for f in build_consortium_frames()}["thermodynamic_geometry"]
+
+    def test_all_unread_is_not_coherent(self):
+        from consortium.bridges import trajectory_to_frame_reading
+        void = trajectory_to_frame_reading(
+            {"a": [0.0, 0.0], "_felt": ["FELT_NO_DATA claims=1 unread=1"] * 3}, self._frame(), "p")
+        clean = trajectory_to_frame_reading({"a": [0.0, 1.0], "_felt": []}, self._frame(), "p")
+        assert void.confidence < clean.confidence
+        assert "felt_state=VOID_all_unread" in void.assumptions_required
+        assert "felt_state=read" in clean.assumptions_required
+
+    def test_one_episode_counts_once_regardless_of_steps(self):
+        from consortium.bridges import trajectory_to_frame_reading
+        short = trajectory_to_frame_reading({"a": [0.0, 1.0], "_felt": ["FELT_TRIGGER x"] * 2}, self._frame(), "p")
+        long_ = trajectory_to_frame_reading({"a": [0.0, 1.0], "_felt": ["FELT_TRIGGER x"] * 40}, self._frame(), "p")
+        assert short.confidence == long_.confidence
+        assert "felt_events_count=1" in long_.assumptions_required
+
+    def test_two_episodes_count_twice(self):
+        from consortium.bridges import trajectory_to_frame_reading
+        fr = trajectory_to_frame_reading(
+            {"a": [0.0, 1.0], "_felt": ["FELT_TRIGGER x", "FELT_CONTENT y", "FELT_TRIGGER z"]}, self._frame(), "p")
+        assert "felt_events_count=2" in fr.assumptions_required
+
+    def test_history_zero_is_query_start(self):
+        from consortium.kfc_runtime import build_soil_graph, query
+        g = build_soil_graph()
+        ctx = {"space": "2ac_MN", "time": "120d", "scale": "0-30cm", "depth": 15,
+               "cover": 0.85, "I": 2.0, "E": 0.5, "U": 0.3, "M_field_cap": True}
+        start = g["mulch_h2o"].state
+        query(g, ctx, duration=10.0, observe=["mulch_h2o"])
+        assert g["mulch_h2o"].history[0] == start
