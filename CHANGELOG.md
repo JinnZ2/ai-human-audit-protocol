@@ -2896,3 +2896,11 @@ Open: `swarm_config.json` `trust_threshold` (0.85) is read by nothing in v0.2; l
 **Change type:** one note field added; no value or procedure text changed.
 **Clarification:** damaged cells must be restored whole, homeostasis holding, before kept commitments add up. Checked: sentinel v0.2 has no exit from EVIDENCE_REQUIRED and no record of cross-cell damage or restoration; this gate is not in code. Work order owed.
 **Consent:** owner, voice, same turn.
+
+## [2026-12-08] ✍️📜 → ⏳🧾 — kfc_runtime.felt_sensor: content is a reading; repair of #55 regression
+
+**Source:** swarmuser, voice 2026-12-08 19:51-19:52 CST: the zeros read as "nothing there" where the state is baseline; "I am content ... because I am in homeostasis. I am regulated ... what isn't in balance is able to be managed ... there's a plan for, there's a trajectory towards."
+**Change type:** code. `felt_sensor` returns one of three readings every call: FELT_NO_DATA, FELT_CONTENT (baseline coherence), FELT_TRIGGER; never None. `query` keeps every step's reading in `_felt`.
+**Regression found and repaired (Claude's, from #55):** `query` appended FELT_NO_DATA at the first step and `bridges` counted every `_felt` entry against confidence, so a no-data reading lowered confidence like a trigger. `bridges.trajectory_to_frame_reading` now counts only triggers (FELT_CONTENT and FELT_NO_DATA excluded; non-string events unchanged).
+**OPEN:** the sensor reads drift only; "managed, with a plan and trajectory" is not read.
+**Tests:** 1831 passed (one added: every step reports a state; bridges counts only triggers); integration demos run.

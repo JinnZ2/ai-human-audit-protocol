@@ -822,6 +822,10 @@ def trajectory_to_frame_reading(
     for k, v in trajectory.items():
         if k.startswith("_"):
             felt_events.extend(v if isinstance(v, list) else [v])
+    # felt_sensor now reports every step (CONTENT / NO_DATA / TRIGGER, 2026-12-08); only a
+    # trigger is an event against confidence. Non-string events keep the old meaning.
+    felt_events = [e for e in felt_events
+                   if not (isinstance(e, str) and e.startswith(("FELT_CONTENT", "FELT_NO_DATA")))]
 
     shapes = {cid: classify_trajectory(s) for cid, s in series_data.items()}
     load_bearing = _compute_load_bearing(trajectory)

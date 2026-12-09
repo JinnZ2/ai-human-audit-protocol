@@ -87,7 +87,7 @@ def step(claims: Dict[str, ClaimNode], ctx: Dict) -> None:
 # Repair 2026-12-08 (WO-TRUST3, GPT + Indus): no data used to return None, the same value as
 # "coherent", and claims with no history entered the mean as zero drift, diluting it. Unread
 # is void, never zero: no readable claim -> FELT_NO_DATA; the mean is over read claims only.
-def felt_sensor(claims: Dict[str, ClaimNode], threshold: float = 0.35) -> str | None:
+def felt_sensor(claims: Dict[str, ClaimNode], threshold: float = 0.35) -> str:
     read = [c for c in claims.values() if len(c.history) > 1]
     unread = len(claims) - len(read)
     if not read:
@@ -97,7 +97,13 @@ def felt_sensor(claims: Dict[str, ClaimNode], threshold: float = 0.35) -> str | 
     if coherence < threshold:
         return (f"FELT_TRIGGER coherence={coherence:.3f} < {threshold} → recalibrate"
                 f" (read={len(read)} unread={unread})")
-    return None
+    # Owner voice 2026-12-08 19:51-19:52: the calm state is a reading, not nothing. "Content"
+    # = homeostasis: "not content because I got something ... content because I am in
+    # homeostasis. I am regulated. I'm in balance. What isn't in balance is able to be managed
+    # ... there's a plan for, there's a trajectory towards." Reported as FELT_CONTENT, never None.
+    # OPEN: this sensor reads drift only; "managed, with a plan and trajectory" is not read here.
+    return (f"FELT_CONTENT coherence={coherence:.3f} >= {threshold} at baseline"
+            f" (read={len(read)} unread={unread})")
 
 
 # ------------------------------------------------------------
@@ -124,9 +130,8 @@ def query(claims: Dict[str, ClaimNode],
         # re-gate as states evolve
         for c in claims.values():
             c.active = should_activate(c, ctx)
-        warn = felt_sensor(claims)
-        if warn:
-            trajectory.setdefault("_felt", []).append(warn)
+        # every reading is kept, one per step: CONTENT and NO_DATA are data, not gaps
+        trajectory.setdefault("_felt", []).append(felt_sensor(claims))
     return trajectory
 
 
