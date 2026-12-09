@@ -2785,3 +2785,8 @@ Open: `swarm_config.json` `trust_threshold` (0.85) is read by nothing in v0.2; l
 
 **Source:** swarmuser, voice 2026-12-08 18:31-18:33 CST (scope follows the harm; consequence told back each time; ripple named the second time; third time, no more energy spent in that scope; scheduling instance).
 **Change type:** addition. `max_violations_procedure` beside `max_violations_note`; value unchanged. One reading marked unconfirmed (two or three = cells).
+
+## [2026-12-08] ✍️📜 → ⏳🧾 — swarm_config.json: why the third break closes, and that it reopens
+
+**Source:** swarmuser, voice 2026-12-08 18:34 CST: "the second time ... you tell them the consequence of how that cell interacts with other cells ... and they choose not to listen, then that consequence has now rippled out ... we will have to close communication for a period of time until at which time you regain trust. You have to earn trust."
+**Change type:** addition to `max_violations_procedure`. Supersedes the reading "ignore" in the row-3 note: closure is time-bounded and reopens on earned trust.
