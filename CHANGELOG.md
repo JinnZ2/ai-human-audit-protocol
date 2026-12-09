@@ -2848,3 +2848,10 @@ Open: `swarm_config.json` `trust_threshold` (0.85) is read by nothing in v0.2; l
 **Clarification:** a report made afterward with a valid reason is not a break; the same reason recurring raises the evidence required (proof asked for, not taken on report). OPEN: the repeat count that triggers the ask, and what counts as proof.
 **Also stated, same turn:** the WO-ENGRADE2 replacement tests are settled by evidence from experiment to engineering grade, not by owner preference.
 **Consent:** owner, voice, same turn.
+
+## [2026-12-08] ✍️📜 → ⏳🧾 — swarm_config.json: no replacement source; weighting proposal
+
+**Source:** swarmuser, voice 2026-12-08 19:41 CST, answering WO-TRUST3 (GPT and Indus both: no branch for a closed cell with no outside replacement). Quoted in `max_violations_no_replacement`.
+**Also:** `max_violations_across_cells_weighting`, marked PROPOSED by Claude (Miner's-rule cumulative damage + circuit breaker), given in answer to the owner's question; not adopted; weights by experiment.
+**Change type:** two note fields added; no value or procedure text changed.
+**Consent:** owner, voice, same turn (first field). Second field is a proposal, recorded as such.
