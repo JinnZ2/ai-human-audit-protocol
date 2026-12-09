@@ -111,13 +111,18 @@ class ChannelReading:
     demand_source: str = "VOID"
     epi: str = "asserted"
     confidence: float | None = None
-    void_reason: str | None = "NOT_READ"
+    void_reason: str | None = "NOT_READ"  # reason for the STAGE slot only; range is read separately
     range_state: str = "VOID"
     # Additional slots preserve path and the reasons for partial VOID.
     reference_value: float | None = None
     current_setpoint: float | None = None
     excursion: bool | None = None
     excursion_bounds: Interval | None = None  # observed signed min/max
+    # 2026-12-08 (owner agreed, voice 20:33): a recovery may swing past the set-point.
+    # overshoot = the path crossed the set-point and every swing since the first crossing
+    # is smaller than the one before it (decay ratio < 1, the underdamped-response
+    # definition in control engineering). None = no reference or no crossing evidence.
+    overshoot: bool | None = None
     cross_channel_imbalance: bool | None = None
     overload: bool | None = None
     stage_source: str | None = None
@@ -258,7 +263,7 @@ def read_channel(series: Series, setpoint: float | None, tau: float | None,
     if demand_source == "VOID":
         absent("demand_source", "not supplied")
 
-    amplitude = bounds = excursion = shift = None
+    amplitude = bounds = excursion = shift = overshoot = None
     direction = "VOID"
     stationary = False
     if setpoint is None:
@@ -286,6 +291,19 @@ def read_channel(series: Series, setpoint: float | None, tau: float | None,
             else:
                 stationary = True
                 absent("direction", "FLAT_OFF_SETPOINT: no §4 direction label")
+    if setpoint is not None:
+        # split the path at sign changes of the deviation; peak |deviation| per lobe
+        lobes, current = [], []
+        for dv in deviations:
+            if current and dv != 0 and current[-1] != 0 and (dv > 0) != (current[-1] > 0):
+                lobes.append(max(abs(v) for v in current))
+                current = []
+            current.append(dv)
+        lobes.append(max(abs(v) for v in current))
+        if len(lobes) >= 2:
+            overshoot = all(b < a for a, b in zip(lobes, lobes[1:]))
+        else:
+            overshoot = False
     if reference_interval is not None:
         lo, hi = reference_interval
         excursion = any(not lo <= v <= hi for _, v in samples)
@@ -314,6 +332,10 @@ def read_channel(series: Series, setpoint: float | None, tau: float | None,
         inside = reference_interval[0] <= x <= reference_interval[1]
         if imbalance is True or shift is True:
             state = "ALLOSTATIC_STATE"
+        elif (not inside and direction == "AWAY_FROM_SETPOINT" and overshoot
+              and imbalance is False and shift is False and None not in (elapsed, k, tau)):
+            # damped swing past the set-point while returning: recovering, not a new imbalance
+            state = "MANAGED" if elapsed <= k * tau else "ALLOSTATIC_STATE"
         elif not inside and (stationary or direction == "AWAY_FROM_SETPOINT"):
             state = "ALLOSTATIC_STATE"
         elif imbalance is False and shift is False:
@@ -347,7 +369,7 @@ def read_channel(series: Series, setpoint: float | None, tau: float | None,
         confidence=confidence if stage is not None and state != "VOID" else None,
         void_reason=void_reason if stage is None else None, range_state=state,
         reference_value=setpoint, current_setpoint=current_setpoint,
-        excursion=excursion, excursion_bounds=bounds,
+        excursion=excursion, excursion_bounds=bounds, overshoot=overshoot,
         cross_channel_imbalance=imbalance, overload=overload,
         stage_source=stage_source, k_used=k, overload_duration=overload_duration,
         slot_void_reasons=missing)
