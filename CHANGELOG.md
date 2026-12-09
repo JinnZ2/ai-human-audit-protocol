@@ -2793,5 +2793,5 @@ Open: `swarm_config.json` `trust_threshold` (0.85) is read by nothing in v0.2; l
 
 ## [2026-12-08] ✍️📜 → ⏳🧾 — swarm_config.json: a closed cell is refilled from another source
 
-**Source:** swarmuser, voice 2026-12-08 18:35 CST: "once that cell is closed, I look to replace that cell with another cell."
+**Source:** swarmuser, voice 2026-12-08 18:35 CST: "once that cell is closed, I look to replace that cell with another cell ... with another established cell of an outside source."
 **Change type:** addition to `max_violations_procedure`.
