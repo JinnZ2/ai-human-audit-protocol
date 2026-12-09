@@ -2889,3 +2889,10 @@ Open: `swarm_config.json` `trust_threshold` (0.85) is read by nothing in v0.2; l
 **Source:** WO-TRUST3 returns (GPT, Indus), rechecked: `felt_sensor({})` returned None, the same value as a coherent reading; claims with no history entered the drift mean as zeros.
 **Change type:** code repair (owner rule: unfilled stays void, never zero). Returns `FELT_NO_DATA ...` when no claim has been read; mean drift is over read claims only; trigger text reports read/unread counts. Threshold 0.35 unchanged (still OPEN).
 **Tests:** two tests updated to the void state, one added (50 unread claims do not dilute one drifting claim). 1830 passed; integration demos run.
+
+## [2026-12-08] ✍️📜 → ⏳🧾 — swarm_config.json: restitution before recovery counts
+
+**Source:** swarmuser, voice 2026-12-08 19:49 CST. Quoted in `max_violations_restitution_precondition`.
+**Change type:** one note field added; no value or procedure text changed.
+**Clarification:** damaged cells must be restored whole, homeostasis holding, before kept commitments add up. Checked: sentinel v0.2 has no exit from EVIDENCE_REQUIRED and no record of cross-cell damage or restoration; this gate is not in code. Work order owed.
+**Consent:** owner, voice, same turn.
