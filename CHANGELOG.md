@@ -2840,3 +2840,11 @@ Open: `swarm_config.json` `trust_threshold` (0.85) is read by nothing in v0.2; l
 **Change type:** one note field added; no value or procedure text changed.
 **Clarification:** a report made beforehand, with a later time offered on the other party's schedule, is not a break. OPEN: when the report itself cannot be made in time.
 **Consent:** owner, voice, same turn.
+
+## [2026-12-08] ✍️📜 → ⏳🧾 — swarm_config.json: report after the fact
+
+**Source:** swarmuser, voice 2026-12-08 19:33 CST, answering the OPEN item left in `max_violations_couldnt_vs_wouldnt`. Quoted in `max_violations_after_the_fact`.
+**Change type:** one note field added; no value or procedure text changed.
+**Clarification:** a report made afterward with a valid reason is not a break; the same reason recurring raises the evidence required (proof asked for, not taken on report). OPEN: the repeat count that triggers the ask, and what counts as proof.
+**Also stated, same turn:** the WO-ENGRADE2 replacement tests are settled by evidence from experiment to engineering grade, not by owner preference.
+**Consent:** owner, voice, same turn.
