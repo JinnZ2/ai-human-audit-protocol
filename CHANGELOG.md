@@ -2774,3 +2774,9 @@ Open: `swarm_config.json` `trust_threshold` (0.85) is read by nothing in v0.2; l
 **Source:** swarmuser, voice 2026-12-08 18:23-18:27 CST. Row 1: "it wasn't set by anything but the model thought that at that time ... let's actually engineer it." Row 2: "we don't want to remove. We can note it with why and what the capabilities were at that time, and why it is there."
 **Change type:** addition. Two note fields beside `clarity_threshold` and `trust_threshold`; no value changed, no field removed.
 **Open:** engineering the clarity cut from evidence (row 1).
+
+## [2026-12-08] ✍️📜 → ⏳🧾 — swarm_config.json: basis of max_violations 3 (binary sweep row 3)
+
+**Source:** swarmuser, voice 2026-12-08 18:30 CST: "that is about ... intentional betrayals three times ... a rule that comes from my culture. We're forgiving for three times. After three times, when you have purposefully attempted to cause us harm, then we ignore you."
+**Change type:** addition. Note field beside `max_violations`; value unchanged.
+**Open:** the config counts all violations and returns override; the rule counts purposeful harm attempts only and ends in being ignored. Not wired to any code; any wiring waits for a work order.

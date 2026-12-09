@@ -30,6 +30,7 @@
   ],
   "violation_policy": {
     "max_violations": 3,
+    "max_violations_note": "2026-12-08, owner voice 18:30: not a model-era guess. Basis: the owner's cultural rule. Forgiveness three times; after a third PURPOSEFUL attempt to cause harm, the party is ignored. So the count is of intentional betrayals only (knowing breaks), not of all flagged violations: a miscalibration or honest error does not count toward the three. Gap: this config counts 'violations' without that distinction, and its consequence (auto_override_return) is not 'ignore'. Read by no code today (sentinel v0.2 keeps KNOWING breaks per domain cell, apart from OFFSETs). Binary sweep row 3.",
     "auto_override_return": true,
     "escalate_to": "phantom_forecast",
     "log_to": "logs/"
