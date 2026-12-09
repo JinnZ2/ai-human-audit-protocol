@@ -206,8 +206,8 @@ class TestFeltSensor:
         n = _node()
         n.history = [0.0, 0.01, 0.02]
         result = felt_sensor({"n": n})
-        # coherence ≈ exp(-0.02) ≈ 0.98 → above default threshold
-        assert result is None
+        # coherence ≈ exp(-0.02) ≈ 0.98 → above default threshold → a reading, not None
+        assert result.startswith("FELT_CONTENT")
 
     def test_high_drift_triggers_warning(self):
         n = _node()
@@ -221,7 +221,7 @@ class TestFeltSensor:
         n = _node()
         n.history = [0.0, 0.5]    # mild drift
         # default threshold 0.35; coherence = exp(-0.5) ≈ 0.61 → above
-        assert felt_sensor({"n": n}) is None
+        assert felt_sensor({"n": n}).startswith("FELT_CONTENT")
         # bump threshold to 0.7 → now 0.61 falls below → trigger
         result = felt_sensor({"n": n}, threshold=0.7)
         assert result is not None
@@ -287,3 +287,22 @@ class TestSoilGraphDemo:
         g = build_soil_graph()
         for node in g.values():
             assert len(node.bounds) == 3
+
+
+class TestFeltReadingsInQuery:
+    def test_every_step_reports_a_state_and_bridges_counts_only_triggers(self):
+        from consortium.kfc_runtime import build_soil_graph, query
+        from consortium.bridges import trajectory_to_frame_reading
+        from consortium.collaboration_protocol import build_consortium_frames
+        g = build_soil_graph()
+        ctx = {"space": "2ac_MN", "time": "120d", "scale": "0-30cm", "depth": 15,
+               "cover": 0.85, "I": 2.0, "E": 0.5, "U": 0.3, "M_field_cap": True}
+        traj = query(g, ctx, duration=2000.0, observe=["mulch_h2o", "mycorr"])
+        felt = traj["_felt"]
+        assert len(felt) == len(traj["mulch_h2o"])
+        assert all(s.startswith(("FELT_CONTENT", "FELT_NO_DATA", "FELT_TRIGGER")) for s in felt)
+        assert felt[0].startswith("FELT_NO_DATA")
+        n_trig = sum(s.startswith("FELT_TRIGGER") for s in felt)
+        frame = {f.frame_id: f for f in build_consortium_frames()}["thermodynamic_geometry"]
+        fr = trajectory_to_frame_reading(traj, frame, "p")
+        assert f"felt_events_count={n_trig}" in fr.assumptions_required
