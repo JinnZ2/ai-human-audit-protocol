@@ -2768,3 +2768,9 @@ Not changed, named OPEN so it is not lost: `agents/sentinel_audit_agent.py` stil
 - both readings (said / did) kept per deviation; no trust_score, nothing summed or averaged (tested by AST); clarity_score and the override return kept as the human's protection
 - 17 new tests; a mutation that lets one knowing break set every cell turns 2 red. Full suite 1829 passed.
 Open: `swarm_config.json` `trust_threshold` (0.85) is read by nothing in v0.2; left in place, not removed.
+
+## [2026-12-08] ✍️📜 → ⏳🧾 — swarm_config.json: notes on the two thresholds (binary sweep rows 1-2)
+
+**Source:** swarmuser, voice 2026-12-08 18:23-18:27 CST. Row 1: "it wasn't set by anything but the model thought that at that time ... let's actually engineer it." Row 2: "we don't want to remove. We can note it with why and what the capabilities were at that time, and why it is there."
+**Change type:** addition. Two note fields beside `clarity_threshold` and `trust_threshold`; no value changed, no field removed.
+**Open:** engineering the clarity cut from evidence (row 1).
