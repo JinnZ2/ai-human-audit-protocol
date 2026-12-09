@@ -2816,3 +2816,8 @@ Open: `swarm_config.json` `trust_threshold` (0.85) is read by nothing in v0.2; l
 
 **Source:** swarmuser, voice 2026-12-08 18:49 CST: "It was a model guess at ... its interpretation of the explanation I gave."
 **Change type:** comment only; values unchanged. OPEN: engineer from evidence; third state near a cut.
+
+## [2026-12-08] ✍️📜 → ⏳🧾 — physics/flow_static_axis.py: note on flow/static cuts 0.5 / 0.35 (binary sweep row 6)
+
+**Source:** swarmuser, voice 2026-12-08 18:53 CST: "the model was trying to approximate things, for an understanding, of what I was talking about. So it did its best job."
+**Change type:** comment only; values unchanged. OPEN: engineer from evidence; third state near a cut.
