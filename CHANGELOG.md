@@ -2926,3 +2926,10 @@ Open: `swarm_config.json` `trust_threshold` (0.85) is read by nothing in v0.2; l
 - Scope as stated by the return: E1 separates A from D only through caller-supplied, constructed stage labels; without them A and D share a triple (pinned by test_no_stage_evidence_limits_triple). Representational separation, not stage inference. No organism read.
 - OPEN, found in review: (1) a recovery that overshoots the set-point in the last segment (2.0, 1.0, -0.5) reads AWAY_FROM_SETPOINT / ALLOSTATIC_STATE; overshoot during recovery is a common physiological pattern, so the terminal-segment rule needs a path term. (2) a row with no stage carries void_reason NOT_READ while range_state is read (e.g. MANAGED); the reason belongs to the stage slot, not the row.
 - Every cut the WO-FELT return left UNDETERMINED (k, reference intervals, cross-channel rule, overload duration, cortisol peak window) is a required argument with no default; None yields a VOID slot with reason.
+
+## [2026-12-08] ✍️📜 → ⏳🧾 — felt_reading: damped overshoot reads as recovery (owner agreed, voice 20:33)
+
+- Fixes review finding (1) of #60: a recovery that swings past the set-point in the last segment read ALLOSTATIC_STATE from the last two samples alone.
+- New slot `overshoot`: the path crossed the set-point and each swing since is smaller than the one before (decay ratio < 1, the underdamped-response definition). A damped overshoot inside k·tau reads MANAGED; a growing swing, or one outside k·tau, still reads ALLOSTATIC_STATE. Balance and shift must still be known False.
+- E1 triples unchanged (pinned by test). Finding (2) clarified only: `void_reason` documents the stage slot; field not renamed (callers).
+- OPEN: one-step decay test; noise near the set-point can split a lobe. No noise tolerance installed (none sourced).

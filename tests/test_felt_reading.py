@@ -207,5 +207,39 @@ class TestContract(unittest.TestCase):
             reading(timed(C), units=None)
 
 
+class TestOvershoot(unittest.TestCase):
+    """Review finding (Claude, 2026-12-08), owner agreed 20:33: a recovery that swings past
+    the set-point read ALLOSTATIC_STATE from the last two samples alone."""
+
+    def test_damped_overshoot_reads_managed(self):
+        row = reading(timed((2.0, 1.0, -0.5)), stage=2)
+        self.assertTrue(row.overshoot)
+        self.assertEqual(row.direction, "AWAY_FROM_SETPOINT")
+        self.assertEqual(row.range_state, "MANAGED")
+
+    def test_growing_swing_is_not_overshoot(self):
+        row = reading(timed((1.0, 0.0, -2.0)), stage=2)
+        self.assertFalse(row.overshoot)
+        self.assertEqual(row.range_state, "ALLOSTATIC_STATE")
+
+    def test_damped_overshoot_outside_window_is_adverse(self):
+        row = reading(timed((2.0, 1.0, -0.5), 5.0), stage=2)
+        self.assertTrue(row.overshoot)
+        self.assertEqual(row.range_state, "ALLOSTATIC_STATE")
+
+    def test_ringing_down_three_lobes(self):
+        row = reading(timed((2.0, -1.0, 0.5, 0.6)), stage=2)
+        self.assertTrue(row.overshoot)
+
+    def test_no_crossing_no_overshoot(self):
+        self.assertFalse(reading(timed(C)).overshoot)
+        self.assertIsNone(reading(timed(C), setpoint=None, reference_interval=None).overshoot)
+
+    def test_e1_unchanged(self):
+        triples = [triple(reading(timed(v))) for v in (A, B, C, D)]
+        self.assertEqual(triples, [(1, "VOID", "ALLOSTATIC_STATE"), (0, "AT_SETPOINT", "IN_RANGE"),
+                                   (2, "TOWARD_SETPOINT", "MANAGED"), (4, "VOID", "ALLOSTATIC_STATE")])
+
+
 if __name__ == "__main__":
     unittest.main()
