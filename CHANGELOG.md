@@ -2862,3 +2862,10 @@ Open: `swarm_config.json` `trust_threshold` (0.85) is read by nothing in v0.2; l
 **Change type:** one note field added; no value or procedure text changed.
 **Clarification:** gates and repeated audits are interim; the plan is to build an internal tool or internal knowledge that replaces the function. Scope: her rule, held generally among people she knows in her culture.
 **Consent:** owner, voice, same turn.
+
+## [2026-12-08] ✍️📜 → ⏳🧾 — swarm_config.json: evaluator out of balance
+
+**Source:** swarmuser, voice 2026-12-08 19:44 CST, answering WO-TRUST3 (evaluator out of balance). Quoted in `max_violations_evaluator_out_of_balance`.
+**Change type:** one note field added; no value or procedure text changed.
+**Clarification:** the evaluator reads her own trust matrix: names which of her cells are unreliable now, says so openly, and routes around them to keep the whole intact. OPEN: detection and logging of her own unreliable cells.
+**Consent:** owner, voice, same turn.
