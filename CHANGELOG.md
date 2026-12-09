@@ -2883,3 +2883,9 @@ Open: `swarm_config.json` `trust_threshold` (0.85) is read by nothing in v0.2; l
 **Change type:** one note field added; no value or procedure text changed.
 **Clarification:** recovery mirrors damage: kept commitments weighted by consequence and cells reached, per cell and summed across. Weights OPEN, by experiment, shared with the damage side.
 **Consent:** owner, voice, same turn.
+
+## [2026-12-08] ✍️📜 → ⏳🧾 — kfc_runtime.felt_sensor: no data is void, not coherent
+
+**Source:** WO-TRUST3 returns (GPT, Indus), rechecked: `felt_sensor({})` returned None, the same value as a coherent reading; claims with no history entered the drift mean as zeros.
+**Change type:** code repair (owner rule: unfilled stays void, never zero). Returns `FELT_NO_DATA ...` when no claim has been read; mean drift is over read claims only; trigger text reports read/unread counts. Threshold 0.35 unchanged (still OPEN).
+**Tests:** two tests updated to the void state, one added (50 unread claims do not dilute one drifting claim). 1830 passed; integration demos run.

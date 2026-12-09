@@ -84,14 +84,19 @@ def step(claims: Dict[str, ClaimNode], ctx: Dict) -> None:
 # coherence between individuals and other entities; the concept was hard for it to grasp.
 # Kept as written, never deleted. OPEN: engineer the cut from evidence, and give the
 # sensor a third state (unclear, read again) instead of trigger / silence only.
+# Repair 2026-12-08 (WO-TRUST3, GPT + Indus): no data used to return None, the same value as
+# "coherent", and claims with no history entered the mean as zero drift, diluting it. Unread
+# is void, never zero: no readable claim -> FELT_NO_DATA; the mean is over read claims only.
 def felt_sensor(claims: Dict[str, ClaimNode], threshold: float = 0.35) -> str | None:
-    if not claims: return None
-    drift = sum(abs(c.history[-1] - c.history[0])
-                for c in claims.values()
-                if len(c.history) > 1) / max(len(claims), 1)
+    read = [c for c in claims.values() if len(c.history) > 1]
+    unread = len(claims) - len(read)
+    if not read:
+        return f"FELT_NO_DATA claims={len(claims)} unread={unread} → read again"
+    drift = sum(abs(c.history[-1] - c.history[0]) for c in read) / len(read)
     coherence = math.exp(-drift)             # 1.0 = aligned, →0 = scattered
     if coherence < threshold:
-        return f"FELT_TRIGGER coherence={coherence:.3f} < {threshold} → recalibrate"
+        return (f"FELT_TRIGGER coherence={coherence:.3f} < {threshold} → recalibrate"
+                f" (read={len(read)} unread={unread})")
     return None
 
 
