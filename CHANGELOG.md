@@ -2780,3 +2780,8 @@ Open: `swarm_config.json` `trust_threshold` (0.85) is read by nothing in v0.2; l
 **Source:** swarmuser, voice 2026-12-08 18:30 CST: "that is about ... intentional betrayals three times ... a rule that comes from my culture. We're forgiving for three times. After three times, when you have purposefully attempted to cause us harm, then we ignore you."
 **Change type:** addition. Note field beside `max_violations`; value unchanged.
 **Open:** the config counts all violations and returns override; the rule counts purposeful harm attempts only and ends in being ignored. Not wired to any code; any wiring waits for a work order.
+
+## [2026-12-08] ✍️📜 → ⏳🧾 — swarm_config.json: the three-betrayals procedure (binary sweep row 3, continued)
+
+**Source:** swarmuser, voice 2026-12-08 18:31-18:33 CST (scope follows the harm; consequence told back each time; ripple named the second time; third time, no more energy spent in that scope; scheduling instance).
+**Change type:** addition. `max_violations_procedure` beside `max_violations_note`; value unchanged. One reading marked unconfirmed (two or three = cells).
