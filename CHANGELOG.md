@@ -2795,3 +2795,8 @@ Open: `swarm_config.json` `trust_threshold` (0.85) is read by nothing in v0.2; l
 
 **Source:** swarmuser, voice 2026-12-08 18:35 CST: "once that cell is closed, I look to replace that cell with another cell ... with another established cell of an outside source."
 **Change type:** addition to `max_violations_procedure`.
+
+## [2026-12-08] ✍️📜 → ⏳🧾 — swarm_config.json: earning trust back, and the kin-exemption failure mode
+
+**Source:** swarmuser, voice 2026-12-08 18:36-18:38 CST: recenter until the new cell restores homeostasis; then assess the party's commitment-keeping toward her and every affected cell; "a consistency record of 15 times the first time ... this time ... 30 times ... then I tentatively reestablish communication ... it needs to be protective for creating the homeostasis inside the pool"; instance: settlers read as returning kin, "the protection mechanism wasn't in place ... there was consequences to that."
+**Change type:** addition to `max_violations_procedure`; the unconfirmed "two or three = cells" reading replaced with "the second and third repeat".
