@@ -179,14 +179,28 @@ class TestStep:
 # ------------------------------------------------------------
 
 class TestFeltSensor:
-    def test_empty_returns_none(self):
-        assert felt_sensor({}) is None
+    def test_empty_returns_no_data(self):
+        # void, not "coherent": absence of data must not read as a healthy None
+        assert felt_sensor({}).startswith("FELT_NO_DATA")
 
-    def test_no_history_returns_none(self):
-        # all claims have <= 1 history entry → drift = 0 → coherence = 1
+    def test_no_history_returns_no_data(self):
+        # all claims have <= 1 history entry → nothing read → void, not zero drift
         n = _node()
         n.history = [0.0]
-        assert felt_sensor({"n": n}) is None
+        assert felt_sensor({"n": n}).startswith("FELT_NO_DATA")
+
+    def test_unread_claims_do_not_dilute_drift(self):
+        # one read claim with large drift plus many unread ones: unread are not zeros
+        hot = _node()
+        hot.history = [0.0, 100.0]
+        claims = {"hot": hot}
+        for i in range(50):
+            q = _node()
+            q.history = [0.0]
+            claims[f"q{i}"] = q
+        result = felt_sensor(claims)
+        assert result.startswith("FELT_TRIGGER")
+        assert "unread=50" in result
 
     def test_low_drift_returns_none(self):
         n = _node()
