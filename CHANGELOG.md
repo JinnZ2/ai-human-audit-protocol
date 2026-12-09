@@ -2911,3 +2911,10 @@ Open: `swarm_config.json` `trust_threshold` (0.85) is read by nothing in v0.2; l
 **Change type:** one note field added; no value or procedure text changed.
 **Clarification:** first time the report is taken; second time direct evidence from the party (pictures); third time an independent third-party record (police report).
 **Consent:** owner, voice, same turn.
+
+## [2026-12-08] ✍️📜 → ⏳🧾 — felt bridge: unread is not coherent; triggers counted per episode; history[0] = query start
+
+- Source: WO-FELT return (Indus, 2026-12-08, report-only under G10), findings 5 and 7; both reproduced on e0ab617 before repair.
+- `consortium/bridges.py`: a trajectory whose every felt reading is FELT_NO_DATA now takes the 0.30 floor (was 0.70, the coherent value) and carries `felt_state=VOID_all_unread`; consecutive FELT_TRIGGER strings count as one episode (was one event per step, so the penalty scaled with sampling rate).
+- `consortium/kfc_runtime.py`: `query()` records the pre-integration state as history[0]; drift is read from query start, not from the sensor's second sample.
+- OPEN (not built here): sign, path, set-point, units and per-channel stages (WO-FELT §3-§7, schema + experiment E1). The 0.35 cut stays OPEN (THRESHOLD_PROVENANCE row 4).

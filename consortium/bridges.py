@@ -824,13 +824,36 @@ def trajectory_to_frame_reading(
             felt_events.extend(v if isinstance(v, list) else [v])
     # felt_sensor now reports every step (CONTENT / NO_DATA / TRIGGER, 2026-12-08); only a
     # trigger is an event against confidence. Non-string events keep the old meaning.
-    felt_events = [e for e in felt_events
-                   if not (isinstance(e, str) and e.startswith(("FELT_CONTENT", "FELT_NO_DATA")))]
+    # 2026-12-08 (WO-FELT return, Indus, finding 7): a run where every reading is NO_DATA
+    # was reaching _derive_confidence with zero events and returning 0.70, the value of a
+    # fully coherent run. Unread is not coherent: such a run takes the floor and says why.
+    # Triggers are counted per EPISODE (a run of consecutive TRIGGER strings is one event),
+    # so the penalty no longer scales with the sampling rate. Non-string events count each.
+    felt_strings = [e for e in felt_events if isinstance(e, str)]
+    felt_all_unread = bool(felt_strings) and all(e.startswith("FELT_NO_DATA") for e in felt_strings) \
+        and len(felt_strings) == len(felt_events)
+    episodes: List[Any] = []
+    prev_trigger = False
+    for e in felt_events:
+        if isinstance(e, str):
+            if e.startswith(("FELT_CONTENT", "FELT_NO_DATA")):
+                prev_trigger = False
+                continue
+            if e.startswith("FELT_TRIGGER"):
+                if not prev_trigger:
+                    episodes.append(e)
+                prev_trigger = True
+                continue
+        episodes.append(e)
+        prev_trigger = False
+    felt_events = episodes
 
     shapes = {cid: classify_trajectory(s) for cid, s in series_data.items()}
     load_bearing = _compute_load_bearing(trajectory)
     diagnosis = _synthesize_diagnosis(shapes, felt_events)
     confidence = _derive_confidence(shapes, felt_events)
+    if felt_all_unread:
+        confidence = 0.30
 
     return FrameReading(
         frame=frame,
@@ -845,6 +868,7 @@ def trajectory_to_frame_reading(
             "trajectory_classification=heuristic_v1",
             f"shapes={shapes}",
             f"felt_events_count={len(felt_events)}",
+            f"felt_state={'VOID_all_unread' if felt_all_unread else 'read'}",
             f"load_bearing_top_n={len(load_bearing)}",
         ],
         where_this_frame_breaks=list(frame.couplings_invisible),

@@ -118,6 +118,11 @@ def query(claims: Dict[str, ClaimNode],
     for c in claims.values():
         c.active = should_activate(c, ctx)
         c.history.clear()
+        # 2026-12-08 (WO-FELT return, Indus, finding 5): history[0] is the state at query
+        # start, before any integration step, so drift is read from that start and not from
+        # the sensor's own second sample. Still a window edge, not a physiological set-point
+        # (set-point is a WO-FELT schema slot, not built).
+        c.history.append(c.state)
 
     base_dt = min(CYC_DT[c.cyc] for c in claims.values() if c.active)
     n_steps = int(duration / base_dt)
