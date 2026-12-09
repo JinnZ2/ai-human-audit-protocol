@@ -2918,3 +2918,11 @@ Open: `swarm_config.json` `trust_threshold` (0.85) is read by nothing in v0.2; l
 - `consortium/bridges.py`: a trajectory whose every felt reading is FELT_NO_DATA now takes the 0.30 floor (was 0.70, the coherent value) and carries `felt_state=VOID_all_unread`; consecutive FELT_TRIGGER strings count as one episode (was one event per step, so the penalty scaled with sampling rate).
 - `consortium/kfc_runtime.py`: `query()` records the pre-integration state as history[0]; drift is read from query start, not from the sensor's second sample.
 - OPEN (not built here): sign, path, set-point, units and per-channel stages (WO-FELT §3-§7, schema + experiment E1). The 0.35 cut stays OPEN (THRESHOLD_PROVENANCE row 4).
+
+## [2026-12-08] ✍️📜 → ⏳🧾 — felt_reading.py: WO-FELT §4 per-channel reader + experiment E1 (GPT build, Claude review)
+
+- Built by GPT (GPT-6.2, self-reported), WO-FELT2 return, on e2c5927. Files landed byte-identical to the return (sha256 48aba00c... felt_reading.py, 28e1516c... test_felt_reading.py). Additive: felt_sensor, query and the bridge are unchanged.
+- Review (Claude Opus 5.5, different family, G11): full suite 1847 passed + 9 subtests on e2c5927; E1 four distinct triples, C MANAGED, D ALLOSTATIC_STATE, B IN_RANGE with excursion (-1.6, 1.6); resampling null holds.
+- Scope as stated by the return: E1 separates A from D only through caller-supplied, constructed stage labels; without them A and D share a triple (pinned by test_no_stage_evidence_limits_triple). Representational separation, not stage inference. No organism read.
+- OPEN, found in review: (1) a recovery that overshoots the set-point in the last segment (2.0, 1.0, -0.5) reads AWAY_FROM_SETPOINT / ALLOSTATIC_STATE; overshoot during recovery is a common physiological pattern, so the terminal-segment rule needs a path term. (2) a row with no stage carries void_reason NOT_READ while range_state is read (e.g. MANAGED); the reason belongs to the stage slot, not the row.
+- Every cut the WO-FELT return left UNDETERMINED (k, reference intervals, cross-channel rule, overload duration, cortisol peak window) is a required argument with no default; None yields a VOID slot with reason.
