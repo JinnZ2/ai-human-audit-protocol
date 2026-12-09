@@ -5,7 +5,9 @@
   "owner": "swarmuser",
   "default_protocol": "terms/symbolic_contract_v1.0.md",
   "clarity_threshold": 0.90,
+  "clarity_threshold_note": "2026-12-08, owner voice 18:23: 0.90 was not derived from anything; it was the model's best guess at the time (file created 2025-08-30). Kept and still read by sentinel v0.2. OPEN: engineer this cut from evidence (what failure it guards, measured clarity readings, a third state for unclear/check again). Binary sweep row 1.",
   "trust_threshold": 0.85,
+  "trust_threshold_note": "2026-12-08, owner voice 18:27: kept on purpose, not removed. Why it is here: it was the single trust number of the one-number sentinel (v0.1, now at agents/specimens/sentinel_one_number_v0_1.py, the worked example of a betrayal of trust). Capabilities at the time (2025-08-30): trust held as one score for the whole relationship, lowered 0.05 per flagged event, gating at 0.85; no per-domain cells, no reading of the human side. Not derived from evidence. Read by nothing since sentinel v0.2 (per-domain matrix). Binary sweep row 2.",
   "agents": [
     {
       "id": "sentinel_audit",
