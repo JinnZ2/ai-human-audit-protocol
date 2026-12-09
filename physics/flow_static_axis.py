@@ -84,6 +84,10 @@ def classify(node: Node) -> dict:
     survives = round(caps[-1], 2)                 # absolute capacity when STRIPPED = what's really yours
     cliff = round(caps[0] - caps[-1], 2)          # fit-locked drop = fixture/stock dependence
     flow_fraction = round(survives / caps[0], 2) if caps[0] > 0 else 0.0
+    # Cuts 0.5 / 0.35 (owner, voice 2026-12-08 18:53 CST): the model approximating
+    # what she was describing, before she had the English terms for it; a best
+    # effort within its constraints, not derived from evidence. Kept, with why.
+    # OPEN: engineer the cuts from evidence and add a third state near a cut.
     kind = "flow" if (survives >= 0.5 and cliff <= 0.35) else "static"
     return {"trace": trace(node), "survives_stripped": survives,
             "cliff": cliff, "flow_fraction": flow_fraction, "kind": kind}
