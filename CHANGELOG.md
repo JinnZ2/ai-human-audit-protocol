@@ -2876,3 +2876,10 @@ Open: `swarm_config.json` `trust_threshold` (0.85) is read by nothing in v0.2; l
 **Change type:** one note field added; no value or procedure text changed.
 **Clarification:** instance: names and dates are a weak cell; the route-around is records-sourced candidates she confirms; the party with the weak cell builds the route-around.
 **Consent:** owner, voice, same turn.
+
+## [2026-12-08] ✍️📜 → ⏳🧾 — swarm_config.json: recovery weighted like damage
+
+**Source:** swarmuser, voice 2026-12-08 19:47 CST, answering WO-TRUST3 (15/30 record per cell or across). Quoted in `max_violations_recovery_weighting`.
+**Change type:** one note field added; no value or procedure text changed.
+**Clarification:** recovery mirrors damage: kept commitments weighted by consequence and cells reached, per cell and summed across. Weights OPEN, by experiment, shared with the damage side.
+**Consent:** owner, voice, same turn.
