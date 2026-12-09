@@ -2790,3 +2790,8 @@ Open: `swarm_config.json` `trust_threshold` (0.85) is read by nothing in v0.2; l
 
 **Source:** swarmuser, voice 2026-12-08 18:34 CST: "the second time ... you tell them the consequence of how that cell interacts with other cells ... and they choose not to listen, then that consequence has now rippled out ... we will have to close communication for a period of time until at which time you regain trust. You have to earn trust."
 **Change type:** addition to `max_violations_procedure`. Supersedes the reading "ignore" in the row-3 note: closure is time-bounded and reopens on earned trust.
+
+## [2026-12-08] ✍️📜 → ⏳🧾 — swarm_config.json: a closed cell is refilled from another source
+
+**Source:** swarmuser, voice 2026-12-08 18:35 CST: "once that cell is closed, I look to replace that cell with another cell."
+**Change type:** addition to `max_violations_procedure`.
