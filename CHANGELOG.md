@@ -2800,3 +2800,9 @@ Open: `swarm_config.json` `trust_threshold` (0.85) is read by nothing in v0.2; l
 
 **Source:** swarmuser, voice 2026-12-08 18:36-18:38 CST: recenter until the new cell restores homeostasis; then assess the party's commitment-keeping toward her and every affected cell; "a consistency record of 15 times the first time ... this time ... 30 times ... then I tentatively reestablish communication ... it needs to be protective for creating the homeostasis inside the pool"; instance: settlers read as returning kin, "the protection mechanism wasn't in place ... there was consequences to that."
 **Change type:** addition to `max_violations_procedure`; the unconfirmed "two or three = cells" reading replaced with "the second and third repeat".
+
+## [2026-12-08] ✍️📜 → ⏳🧾 — consortium/kfc_runtime.py: note on the felt-sensor threshold (binary sweep row 4)
+
+**Source:** swarmuser, voice 2026-12-08 18:40 CST: "It was a general model, yes ... at the time it really had no idea of how to shape coherence between individuals and other entities."
+**Change type:** comment only; threshold 0.35 and behaviour unchanged.
+**Open:** engineer the cut from evidence; a third state.

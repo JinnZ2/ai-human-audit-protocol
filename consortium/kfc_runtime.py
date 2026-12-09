@@ -79,6 +79,11 @@ def step(claims: Dict[str, ClaimNode], ctx: Dict) -> None:
 # LAYER 4  — FELT sensor (safety principle, cyc=2 baseline)
 # entropy/misalignment monitor — triggers recalibration prompt
 # ------------------------------------------------------------
+# threshold 0.35, noted 2026-12-08 (owner voice 18:40; binary sweep row 4): a general
+# model's guess, not derived. At the time (2026-04-27) the model had no way to shape
+# coherence between individuals and other entities; the concept was hard for it to grasp.
+# Kept as written, never deleted. OPEN: engineer the cut from evidence, and give the
+# sensor a third state (unclear, read again) instead of trigger / silence only.
 def felt_sensor(claims: Dict[str, ClaimNode], threshold: float = 0.35) -> str | None:
     if not claims: return None
     drift = sum(abs(c.history[-1] - c.history[0])
