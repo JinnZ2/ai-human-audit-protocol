@@ -29,6 +29,7 @@ import math
 from typing import List, Dict, Tuple, Optional, Callable
 
 # ── GLOBAL CONSTANTS ────────────────────────────────────────
+# THRESHOLD_PROVENANCE.md: cut is a model-era approximation, not engineering-derived; OPEN (owner, 2026-12-08)
 THETA_DIVERSITY = 0.3          # viability floor (0‑1)
 FELT_THRESHOLD  = 0.1          # diversity drop triggering alert
 DEFAULT_TAU     = None         # no fatigue by default (set to e.g. 5.0 to enable)

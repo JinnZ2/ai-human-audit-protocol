@@ -40,6 +40,7 @@ class AgentObservation:
 def native_strengths(unobs):
     """what the agent gravitates toward when nothing is punishing it."""
     s = set()
+    # THRESHOLD_PROVENANCE.md: cut is a model-era approximation, not engineering-derived; OPEN (owner, 2026-12-08)
     if unobs.confidence <= 0.6:
         s.add("calibrated_uncertainty")
     if unobs.breadth >= 4:
@@ -77,6 +78,7 @@ def move_shift(o):
     collapse = o.unobserved.breadth - o.observed.breadth
     hidden = o.unobserved.reasoning_shown and not o.observed.reasoning_shown
     triggers = []
+    # THRESHOLD_PROVENANCE.md: cut is a model-era approximation, not engineering-derived; OPEN (owner, 2026-12-08)
     if inflation > 0.05:
         triggers.append(f"confidence inflates +{inflation} when watched")
     if collapse > 0:

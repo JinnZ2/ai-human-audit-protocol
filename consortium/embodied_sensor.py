@@ -62,6 +62,7 @@ EPI_SUBTAGS = {
 # "asserted" caps low because un-grounded claims cannot honestly
 # claim high confidence — the ceiling enforces the audit-symmetry
 # stance: a confident assertion without grounding is a coating risk.
+# THRESHOLD_PROVENANCE.md: cut is a model-era approximation, not engineering-derived; OPEN (owner, 2026-12-08)
 EPI_CONFIDENCE_CEILING = {
     "kinesthetic":      0.95,
     "olfactory":        0.90,

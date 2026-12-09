@@ -15,6 +15,7 @@ def escape_rate(b, temp=0.15, attempt=1.0):
     return attempt * math.exp(-max(b, 0.0) / temp)
 
 def sweep(diversity, broadcast, reciprocity, c_lo=0.0, c_hi=2.0, steps=40,
+          # THRESHOLD_PROVENANCE.md: cut is a model-era approximation, not engineering-derived; OPEN (owner, 2026-12-08)
           temp=0.15, escape_threshold=0.5):
     # reciprocity R in (0,1] scales effective diversity (degraded R thins the well)
     fwd, rev = [], []

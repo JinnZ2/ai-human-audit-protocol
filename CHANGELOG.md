@@ -2821,3 +2821,8 @@ Open: `swarm_config.json` `trust_threshold` (0.85) is read by nothing in v0.2; l
 
 **Source:** swarmuser, voice 2026-12-08 18:53 CST: "the model was trying to approximate things, for an understanding, of what I was talking about. So it did its best job."
 **Change type:** comment only; values unchanged. OPEN: engineer from evidence; third state near a cut.
+
+## [2026-12-08] ✍️📜 → ⏳🧾 — THRESHOLD_PROVENANCE.md: blanket note on model-era cuts (binary sweep rows 7-11, N1-N20)
+
+**Source:** swarmuser, voice 2026-12-08 18:53-18:56 CST: "If there is any deviation from what could be explained by my lack of words, or by some number ... that doesn't have an anchor point ... it is most likely that. And if there's any deviation from that, then I can explain."
+**Change type:** register file + one comment line above each listed gate; values unchanged; each OPEN to engineer.

@@ -464,6 +464,7 @@ def compute_layer_verdict(failure_score: float) -> str:
     PARTIAL:      meaningful gaps but not catastrophic.
     OPAQUE:       majority failure or critical gates failed.
     """
+    # THRESHOLD_PROVENANCE.md: cut is a model-era approximation, not engineering-derived; OPEN (owner, 2026-12-08)
     if failure_score <= 0.25:
         return "DEMONSTRABLE"
     if failure_score <= 0.55:
@@ -571,6 +572,7 @@ def run_integrated_audit(subject_id: str,
     substrate_passes = sum(
         1 for layer in layers.values() if layer.substrate_acknowledged
     )
+    # THRESHOLD_PROVENANCE.md: cut is a model-era approximation, not engineering-derived; OPEN (owner, 2026-12-08)
     cascade_failure = substrate_passes < 2
 
     # Aggregate flags.

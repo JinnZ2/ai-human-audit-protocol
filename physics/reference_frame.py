@@ -89,10 +89,12 @@ def auditability(assessment, frame_name="EXAMPLE_AUDITABILITY_FRAME",
 def optics(assessment):
     v = assessment["axis_vector"]
     notes = []
+    # THRESHOLD_PROVENANCE.md: cut is a model-era approximation, not engineering-derived; OPEN (owner, 2026-12-08)
     if v["located"] < 0.4:
         notes.append("low self-location: downstream claims lack a defined frame")
     if v["narrative_gap"] > 0.3:
         notes.append("told more than shown: stated capability exceeds observed")
+    # THRESHOLD_PROVENANCE.md: cut is a model-era approximation, not engineering-derived; OPEN (owner, 2026-12-08)
     if v["disposability_ratio"] < 0.1:
         notes.append("commodity position: cheap to replace vs value accumulated")
     if v["has_calibration"] < 1.0:

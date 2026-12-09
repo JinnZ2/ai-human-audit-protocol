@@ -127,6 +127,7 @@ def interact(affinity, stress0, target, strategy, steps=14):
         })
         stress, _ = receive(affinity, stress, enc)
     acc = access(affinity, stress)
+    # THRESHOLD_PROVENANCE.md: cut is a model-era approximation, not engineering-derived; OPEN (owner, 2026-12-08)
     reached = acc[target] >= 0.40            # agent can now operate in target mode
     band_delta = band_eff(acc) - band_eff(access(affinity, stress0))
     return {

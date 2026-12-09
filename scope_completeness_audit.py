@@ -126,6 +126,7 @@ def collapse_risk(study: ProductivityStudy) -> Tuple[str, List[str]]:
         reasons.append("Organisational factors omitted.")
     # Count
     score = completeness_score(study)
+    # THRESHOLD_PROVENANCE.md: cut is a model-era approximation, not engineering-derived; OPEN (owner, 2026-12-08)
     if len(reasons) >= 3 or score < 0.4:
         risk = "high"
     elif len(reasons) >= 1 or score < 0.7:

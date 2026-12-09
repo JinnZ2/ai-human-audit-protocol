@@ -201,6 +201,7 @@ def generate_report(profile: Dict[str, float]) -> str:
     threading = profile["threading"]
 
     lines.append("Optimal Pacing Strategy:")
+    # THRESHOLD_PROVENANCE.md: cut is a model-era approximation, not engineering-derived; OPEN (owner, 2026-12-08)
     if bandwidth > 7.0:
         lines.append("  You have a wide tempo tolerance. You can thrive in various pacing")
         lines.append("  environments — uniform, multi‑track, or self‑paced.")
@@ -209,6 +210,7 @@ def generate_report(profile: Dict[str, float]) -> str:
         lines.append("  frustration (if too slow) or anxiety (if too fast). Individual")
         lines.append("  pacing or tight self‑selection tracks are recommended.")
 
+    # THRESHOLD_PROVENANCE.md: cut is a model-era approximation, not engineering-derived; OPEN (owner, 2026-12-08)
     if integration > 7.0 and threading > 7.0:
         lines.append("  Your highly parallel, multi‑axial architecture is likely to waste")
         lines.append("  energy in linear, single‑threaded environments. Multi‑modal,")
@@ -217,6 +219,7 @@ def generate_report(profile: Dict[str, float]) -> str:
         lines.append("  You prefer sequential, focused work. A clear, structured, single‑pace")
         lines.append("  track with minimal distractions suits you best.")
 
+    # THRESHOLD_PROVENANCE.md: cut is a model-era approximation, not engineering-derived; OPEN (owner, 2026-12-08)
     if tempo > 7.0:
         lines.append("  Fast base tempo: you will likely disengage if the pace is too slow.")
         lines.append("  Look for accelerated tracks or self‑paced accelerated materials.")
