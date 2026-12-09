@@ -2869,3 +2869,10 @@ Open: `swarm_config.json` `trust_threshold` (0.85) is read by nothing in v0.2; l
 **Change type:** one note field added; no value or procedure text changed.
 **Clarification:** the evaluator reads her own trust matrix: names which of her cells are unreliable now, says so openly, and routes around them to keep the whole intact. OPEN: detection and logging of her own unreliable cells.
 **Consent:** owner, voice, same turn.
+
+## [2026-12-08] ✍️📜 → ⏳🧾 — swarm_config.json: evaluator route-around, worked instance
+
+**Source:** swarmuser, voice 2026-12-08 19:45 CST. Quoted in `max_violations_evaluator_out_of_balance_instance`.
+**Change type:** one note field added; no value or procedure text changed.
+**Clarification:** instance: names and dates are a weak cell; the route-around is records-sourced candidates she confirms; the party with the weak cell builds the route-around.
+**Consent:** owner, voice, same turn.
