@@ -49,7 +49,7 @@
    ```python
    @dataclass
    class EmbodiedReading:
-       sensor_id: str               # e.g. "human:kavik:hands:2026-04-27T14:00Z"
+       sensor_id: str               # e.g. "human:owner:hands:2026-04-27T14:00Z"
                                     #      "plant:phenology:bur_oak_grove_42"
                                     #      "animal:behavior:wolf_pack_north"
                                     #      "ai:vision:claude:image_xyz"

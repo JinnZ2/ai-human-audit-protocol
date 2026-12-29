@@ -124,7 +124,7 @@ class EmbodiedReading:
 
     No operator type is automatic ground truth.
     """
-    sensor_id: str                 # e.g. "human:kavik:hands:2026-04-27T14:00Z"
+    sensor_id: str                 # e.g. "human:owner:hands:2026-04-27T14:00Z"
                                    #      "plant:phenology:bur_oak_grove_42"
                                    #      "animal:behavior:wolf_pack_north"
                                    #      "ai:vision:claude:image_xyz"
@@ -256,7 +256,7 @@ def example_readings() -> List[EmbodiedReading]:
     return [
         # human — kinesthetic
         EmbodiedReading(
-            sensor_id="human:kavik:hands:2026-04-27T14:00Z",
+            sensor_id="human:owner:hands:2026-04-27T14:00Z",
             operator_type="human",
             location=(46.78, -92.10),  # Duluth area
             timestamp=now,
@@ -405,7 +405,7 @@ def example_budgets() -> List[OperatorBudget]:
     """Substrate-appropriate budgets for each operator type."""
     return [
         OperatorBudget(
-            operator_id="human:kavik",
+            operator_id="human:owner",
             operator_type="human",
             capacity_unit="attention_minutes_per_day",
             capacity_total=180.0,  # 3h of focused observation
