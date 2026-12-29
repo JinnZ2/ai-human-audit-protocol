@@ -74,7 +74,7 @@ def build_kinesthetic_reading() -> EmbodiedReading:
     this instance happens to be human:kinesthetic. An instrument
     reading or a plant phenology reading would have the same shape."""
     return EmbodiedReading(
-        sensor_id="human:kavik:hands:2026-04-27T14:00Z",
+        sensor_id="human:owner:hands:2026-04-27T14:00Z",
         operator_type="human",
         location=(46.78, -92.10),
         timestamp=datetime(2026, 4, 27, 14, 0, tzinfo=timezone.utc),

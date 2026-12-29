@@ -307,7 +307,7 @@ STEP 2 — DISTRIBUTE TO ALL FRAMES IN PARALLEL
 - narrative_structured frame reads the problem
 - statistical_relational frame reads the problem
 - pattern_spatial frame reads the problem
-- embodied_sensor (Kavik) reads the problem
+- embodied_sensor (the owner) reads the problem
 - generational_transmission frame reads the problem
 - ecological_signal frame reads the problem (animals, plants, weather)
 
